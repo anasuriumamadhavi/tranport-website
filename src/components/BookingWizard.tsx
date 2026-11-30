@@ -477,14 +477,14 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
   };
 
   return (
-    <section className="py-10 bg-[#F5F7FA] min-h-[82vh]">
+    <section className="py-10 bg-[#FBF8F1] min-h-[82vh]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Progress Stepper covering all 12 steps cleanly */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+        <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-5 mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-[#102A43]">Reserve Your Fleet Vehicle</h1>
-              <p className="text-xs text-slate-500 mt-1">
+              <h1 className="text-2xl font-bold text-[#0B1F3A]">Reserve Your Fleet Vehicle</h1>
+              <p className="text-xs text-slate-600 mt-1">
                 {allowOnlinePayment
                   ? '12-step verified booking · Live availability check · Instant Razorpay checkout'
                   : '12-step verified booking · Live availability check · Direct dispatch confirmation'}
@@ -512,10 +512,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     onClick={() => void handleStepperClick(s.num)}
                     className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#102A43] text-white shadow-xs'
+                        ? 'bg-[#0B1F3A] text-[#F3BA42] border border-[#C88A14]/60 shadow-xs'
                         : isDone
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
-                        : 'bg-[#F5F7FA] text-slate-600 border border-slate-200 hover:bg-slate-200/70 hover:text-[#102A43]'
+                        : 'bg-[#FBF8F1] text-slate-600 border border-[#E8DFCE] hover:bg-[#FDF6E3] hover:text-[#0B1F3A]'
                     }`}
                   >
                     {s.title}
@@ -525,7 +525,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             </div>
           </div>
           {stepperHint && (
-            <p className="mt-3 text-xs font-medium text-[#102A43] bg-blue-50 border border-blue-200 rounded-lg px-3.5 py-2">
+            <p className="mt-3 text-xs font-medium text-[#0B1F3A] bg-[#FDF6E3] border border-[#E8DFCE] rounded-lg px-3.5 py-2">
               {stepperHint}
             </p>
           )}
@@ -534,7 +534,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
         {/* STAGE 1: Steps 1 to 7 */}
         {stage === 1 && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+            <div className="lg:col-span-7 bg-white border border-[#E8DFCE] rounded-xl p-6 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                 <div>
                   <label htmlFor="wizard-category" className="block text-xs font-medium text-slate-600 mb-1.5">
@@ -544,7 +544,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     id="wizard-category"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   >
                     <option value="All">All Available Fleet Categories</option>
                     {categories.map((cat) => (
@@ -563,7 +563,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     id="wizard-trip-type"
                     value={tripType}
                     onChange={(e) => setTripType(e.target.value as TripType)}
-                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   >
                     <option value="One Way">One Way Outstation</option>
                     <option value="Round Trip">Round Trip</option>
@@ -603,7 +603,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     min={today}
                     value={journeyDate}
                     onChange={(e) => setJourneyDate(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
                 <div>
@@ -615,7 +615,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     type="time"
                     value={journeyTime}
                     onChange={(e) => setJourneyTime(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
                 {tripType === 'Round Trip' ? (
@@ -629,7 +629,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       min={journeyDate || today}
                       value={returnDate || journeyDate}
                       onChange={(e) => setReturnDate(e.target.value)}
-                      className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                      className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                     />
                   </div>
                 ) : tripType === 'Local Rental' ? (
@@ -641,7 +641,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       id="wizard-local-pkg"
                       value={localHours}
                       onChange={(e) => setLocalHours(Number(e.target.value))}
-                      className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                      className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                     >
                       <option value={4}>Half-Day (4 hrs / 40 km)</option>
                       <option value={8}>Full-Day (8 hrs / 80 km)</option>
@@ -657,7 +657,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       type="text"
                       disabled
                       value="Not required"
-                      className="w-full min-h-[44px] px-3 py-2.5 text-sm border border-slate-200/80 bg-[#F5F7FA] rounded-lg text-slate-400"
+                      className="w-full min-h-[44px] px-3 py-2.5 text-sm border border-[#E8DFCE]/80 bg-[#FBF8F1] rounded-lg text-slate-400"
                     />
                   </div>
                 )}
@@ -683,7 +683,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   type="button"
                   onClick={fetchAvailableVehicles}
                   disabled={loadingVehicles}
-                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {loadingVehicles ? 'Checking Fleet Availability...' : 'Check Available Vehicles'}
                   <ArrowRight className="w-4 h-4" />
@@ -692,10 +692,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             </div>
 
             {/* Live Google Maps Route Preview */}
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+            <div className="lg:col-span-5 bg-white border border-[#E8DFCE] rounded-xl p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#102A43]">Live Route & Distance</h2>
-                <span className="text-xs font-mono font-medium text-[#2563EB] tabular-nums">
+                <h2 className="text-base font-bold text-[#0B1F3A]">Live Route & Distance</h2>
+                <span className="text-xs font-mono font-semibold text-[#9A6506] tabular-nums">
                   {distanceKm} km · {durationText}
                 </span>
               </div>
@@ -708,13 +708,13 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 }}
               />
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="p-3 bg-[#F5F7FA] rounded-lg">
+                <div className="p-3 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg">
                   <p className="text-slate-500">Estimated Distance</p>
-                  <p className="text-base font-bold text-[#102A43] tabular-nums mt-0.5">{distanceKm} km</p>
+                  <p className="text-base font-bold text-[#0B1F3A] tabular-nums mt-0.5">{distanceKm} km</p>
                 </div>
-                <div className="p-3 bg-[#F5F7FA] rounded-lg">
+                <div className="p-3 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg">
                   <p className="text-slate-500">Estimated Drive Time</p>
-                  <p className="text-base font-bold text-[#102A43] mt-0.5">{durationText}</p>
+                  <p className="text-base font-bold text-[#0B1F3A] mt-0.5">{durationText}</p>
                 </div>
               </div>
             </div>
@@ -724,10 +724,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
         {/* STAGE 2: Steps 8 & 9 — Available Vehicles */}
         {stage === 2 && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200 rounded-xl p-4">
-              <div className="text-sm text-[#102A43]">
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E8DFCE] rounded-xl p-4">
+              <div className="text-sm text-[#0B1F3A]">
                 <span className="font-semibold">Steps 8–9 · Select Available Fleet Vehicle</span>
-                <span className="mx-2 text-slate-300">|</span>
+                <span className="mx-2 text-[#C88A14]">|</span>
                 <span className="text-slate-600">
                   {pickup.address} to {drop.address} · {journeyDate} · {passengerCount} passengers
                 </span>
@@ -735,7 +735,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               <button
                 type="button"
                 onClick={() => setStage(1)}
-                className="px-3.5 py-2 text-xs font-semibold text-[#102A43] bg-[#F5F7FA] hover:bg-slate-200 rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold text-[#0B1F3A] bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Modify Trip
@@ -743,9 +743,9 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             </div>
 
             {availableVehicles.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
-                <Users className="w-8 h-8 text-slate-400 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-[#102A43]">No Matching Vehicles Found</h3>
+              <div className="bg-white border border-[#E8DFCE] rounded-xl p-10 text-center">
+                <Users className="w-8 h-8 text-[#9A6506] mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-[#0B1F3A]">No Matching Vehicles Found</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   Try widening your vehicle category filter or reducing passenger count per vehicle.
                 </p>
@@ -755,7 +755,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     setCategory('All');
                     setStage(1);
                   }}
-                  className="mt-4 px-5 py-2.5 bg-[#2563EB] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                  className="mt-4 px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
                 >
                   Adjust Search Parameters
                 </button>
@@ -765,11 +765,11 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 {availableVehicles.map((v) => (
                   <div
                     key={v.id}
-                    className={`bg-white border rounded-xl overflow-hidden flex flex-col ${
-                      v.isAvailableForDates ? 'border-slate-200' : 'border-red-200 opacity-75'
+                    className={`bg-white border rounded-xl overflow-hidden flex flex-col transition-colors ${
+                      v.isAvailableForDates ? 'border-[#E8DFCE] hover:border-[#C88A14]' : 'border-red-200 opacity-75'
                     }`}
                   >
-                    <div className="aspect-[4/3] bg-[#F5F7FA] overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#FBF8F1] overflow-hidden">
                       {v.images?.[0] && !brokenImages[v.id] ? (
                         <img
                           src={v.images[0]}
@@ -779,18 +779,18 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F5F7FA] to-slate-200 text-[#102A43] p-4 text-center">
-                          <Car className="w-9 h-9 text-[#2563EB] mb-2" />
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FBF8F1] to-[#F4EAD2] text-[#0B1F3A] p-4 text-center">
+                          <Car className="w-9 h-9 text-[#9A6506] mb-2" />
                           <span className="text-xs font-semibold">{v.name}</span>
                         </div>
                       )}
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                       <div>
-                        <p className="text-xs font-medium text-[#2563EB]">
+                        <p className="text-xs font-semibold text-[#9A6506]">
                           {v.category} · {v.seatingCapacity} Seats · {v.ac ? 'AC' : 'Non-AC'}
                         </p>
-                        <h3 className="text-lg font-bold text-[#102A43] mt-1">{v.name}</h3>
+                        <h3 className="text-lg font-bold text-[#0B1F3A] mt-1">{v.name}</h3>
                         <p className="text-xs text-slate-500 mt-1">
                           {v.fareEstimate.pricingBreakdownNote}
                         </p>
@@ -801,10 +801,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                         )}
                       </div>
 
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                      <div className="pt-4 border-t border-[#E8DFCE]/70 flex items-center justify-between gap-3">
                         <div>
                           <p className="text-xs text-slate-500">Estimated Total</p>
-                          <p className="text-lg font-bold text-[#102A43] tabular-nums">
+                          <p className="text-lg font-bold text-[#0B1F3A] tabular-nums">
                             {formatINR(v.fareEstimate.totalEstimatedFare)}
                           </p>
                         </div>
@@ -812,7 +812,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                           type="button"
                           disabled={!v.isAvailableForDates}
                           onClick={() => handleSelectVehicle(v)}
-                          className="px-4 py-2.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1d4ed8] disabled:bg-slate-300 rounded-lg cursor-pointer"
+                          className="px-4 py-2.5 text-xs font-semibold text-[#0B1F3A] bg-[#E0A326] hover:bg-[#D19318] disabled:bg-slate-200 disabled:text-slate-500 rounded-lg cursor-pointer transition-colors"
                         >
                           {v.isAvailableForDates ? 'Select Vehicle' : 'Booked'}
                         </button>
@@ -828,13 +828,13 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
         {/* STAGE 3: Steps 10, 11, 12 — Customer Info, Fare Breakdown & Razorpay Checkout */}
         {stage === 3 && selectedVehicle && fareEstimate && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <h2 className="text-lg font-bold text-[#102A43]">Step 10 · Passenger Contact Information</h2>
+            <div className="lg:col-span-7 bg-white border border-[#E8DFCE] rounded-xl p-6 space-y-5">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E8DFCE]/70">
+                <h2 className="text-lg font-bold text-[#0B1F3A]">Step 10 · Passenger Contact Information</h2>
                 <button
                   type="button"
                   onClick={() => setStage(2)}
-                  className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline cursor-pointer"
                 >
                   Change Vehicle
                 </button>
@@ -849,7 +849,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Aarav Mehta"
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
                 <div>
@@ -860,7 +860,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="+91 98450 00000"
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
               </div>
@@ -873,7 +873,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                 />
               </div>
 
@@ -886,7 +886,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Optional: Terminal arrival gate, child seat request, or multi-stop itinerary notes"
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                 />
               </div>
 
@@ -897,9 +897,9 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               )}
 
               {/* Step 12 Payment Actions */}
-              <div id="step-12-payment-actions" className="pt-4 border-t border-slate-200 space-y-3">
+              <div id="step-12-payment-actions" className="pt-4 border-t border-[#E8DFCE] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-[#102A43]">Step 12 · Confirm Booking & Payment</p>
+                  <p className="text-sm font-bold text-[#0B1F3A]">Step 12 · Confirm Booking & Payment</p>
                   {!allowOnlinePayment && (
                     <span className="text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">
                       Direct Dispatch Confirmation
@@ -907,7 +907,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   )}
                 </div>
                 {!allowOnlinePayment && (
-                  <p className="text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200 rounded-lg px-3.5 py-2.5">
+                  <p className="text-xs text-slate-600 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg px-3.5 py-2.5">
                     Confirm directly with our dispatch team now and pay at pickup or trip completion.
                   </p>
                 )}
@@ -927,13 +927,13 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       type="button"
                       disabled={submitting || maintenanceMode || (!allowGuestBooking && !user)}
                       onClick={() => void handleSubmitBooking('Advance')}
-                      className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 border transition-colors bg-[#2563EB] hover:bg-[#1d4ed8] border-[#2563EB] text-white cursor-pointer disabled:opacity-60"
+                      className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 border transition-colors bg-[#E0A326] hover:bg-[#D19318] border-[#C88A14] text-[#0B1F3A] cursor-pointer disabled:opacity-60"
                     >
                       <span className="flex items-center gap-1.5">
                         <CreditCard className="w-3.5 h-3.5" />
                         {submitting && paymentOption === 'Advance' ? 'Processing...' : 'Pre-Pay Advance'}
                       </span>
-                      <span className="font-mono tabular-nums text-[11px] text-blue-100">
+                      <span className="font-mono tabular-nums text-[11px] text-[#0B1F3A]/85">
                         {formatINR(fareEstimate.advancePayable)}
                       </span>
                     </button>
@@ -942,10 +942,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       type="button"
                       disabled={submitting || maintenanceMode || (!allowGuestBooking && !user)}
                       onClick={() => void handleSubmitBooking('Full')}
-                      className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 border transition-colors bg-[#102A43] hover:bg-[#1a3c5e] border-[#102A43] text-white cursor-pointer disabled:opacity-60"
+                      className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 border transition-colors bg-[#0B1F3A] hover:bg-[#143159] border-[#0B1F3A] text-white cursor-pointer disabled:opacity-60"
                     >
                       <span>{submitting && paymentOption === 'Full' ? 'Processing...' : 'Pre-Pay Full Fare'}</span>
-                      <span className="font-mono tabular-nums text-[11px] text-slate-300">
+                      <span className="font-mono tabular-nums text-[11px] text-[#F3BA42]">
                         {formatINR(fareEstimate.totalEstimatedFare)}
                       </span>
                     </button>
@@ -955,13 +955,13 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                         type="button"
                         disabled={submitting || maintenanceMode || (!allowGuestBooking && !user)}
                         onClick={() => void handleSubmitBooking('Pay Later')}
-                        className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer disabled:opacity-60 transition-all bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] border border-slate-200"
+                        className="px-4 py-3 text-xs font-semibold rounded-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer disabled:opacity-60 transition-all bg-[#FBF8F1] hover:bg-[#FDF6E3] text-[#0B1F3A] border border-[#E8DFCE]"
                       >
                         <span className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6506]" />
                           {submitting && paymentOption === 'Pay Later' ? 'Submitting...' : 'Submit Booking Request'}
                         </span>
-                        <span className="text-[11px] text-slate-500">Confirm with Dispatch</span>
+                        <span className="text-[11px] text-slate-600">Confirm with Dispatch</span>
                       </button>
                     )}
                   </div>
@@ -970,7 +970,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     type="button"
                     disabled={submitting || maintenanceMode || (!allowGuestBooking && !user)}
                     onClick={() => void handleSubmitBooking('Pay Later')}
-                    className="w-full px-5 py-3.5 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-all bg-[#2563EB] hover:bg-[#1d4ed8] text-white shadow-sm"
+                    className="w-full px-5 py-3.5 text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-all bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] shadow-sm"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     {submitting ? 'Submitting Booking Request...' : 'Confirm & Submit Booking Request'}
@@ -980,49 +980,49 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             </div>
 
             {/* Step 11 Fare Breakdown Card */}
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+            <div className="lg:col-span-5 bg-white border border-[#E8DFCE] rounded-xl p-6 space-y-5">
               <div>
-                <p className="text-xs font-medium text-[#2563EB]">Step 11 · Transparent Price Estimate</p>
-                <h3 className="text-lg font-bold text-[#102A43] mt-1">{selectedVehicle.name}</h3>
+                <p className="text-xs font-semibold text-[#9A6506]">Step 11 · Transparent Price Estimate</p>
+                <h3 className="text-lg font-bold text-[#0B1F3A] mt-1">{selectedVehicle.name}</h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   {tripType} · {journeyDate} at {journeyTime} · {passengerCount} Passengers
                 </p>
               </div>
 
-              <div className="space-y-2.5 text-sm border-t border-b border-slate-100 py-4">
+              <div className="space-y-2.5 text-sm border-t border-b border-[#E8DFCE]/70 py-4">
                 <div className="flex justify-between gap-4">
                   <span className="text-slate-600">Base Rental Fare</span>
-                  <span className="font-semibold text-[#102A43] tabular-nums">{formatINR(fareEstimate.baseFare)}</span>
+                  <span className="font-semibold text-[#0B1F3A] tabular-nums">{formatINR(fareEstimate.baseFare)}</span>
                 </div>
                 {fareEstimate.extraKmCharges > 0 && (
                   <div className="flex justify-between gap-4">
                     <span className="text-slate-600">Extra Distance Estimate</span>
-                    <span className="font-semibold text-[#102A43] tabular-nums">{formatINR(fareEstimate.extraKmCharges)}</span>
+                    <span className="font-semibold text-[#0B1F3A] tabular-nums">{formatINR(fareEstimate.extraKmCharges)}</span>
                   </div>
                 )}
                 <div className="flex justify-between gap-4">
                   <span className="text-slate-600">Driver Allowance</span>
-                  <span className="font-semibold text-[#102A43] tabular-nums">{formatINR(fareEstimate.driverAllowance)}</span>
+                  <span className="font-semibold text-[#0B1F3A] tabular-nums">{formatINR(fareEstimate.driverAllowance)}</span>
                 </div>
                 {fareEstimate.nightCharges > 0 && (
                   <div className="flex justify-between gap-4">
                     <span className="text-slate-600">Night Pickup Operations</span>
-                    <span className="font-semibold text-[#102A43] tabular-nums">{formatINR(fareEstimate.nightCharges)}</span>
+                    <span className="font-semibold text-[#0B1F3A] tabular-nums">{formatINR(fareEstimate.nightCharges)}</span>
                   </div>
                 )}
                 <div className="flex justify-between gap-4">
                   <span className="text-slate-600">GST (5%)</span>
-                  <span className="font-semibold text-[#102A43] tabular-nums">{formatINR(fareEstimate.taxAmount)}</span>
+                  <span className="font-semibold text-[#0B1F3A] tabular-nums">{formatINR(fareEstimate.taxAmount)}</span>
                 </div>
-                <div className="flex justify-between gap-4 pt-2 border-t border-slate-100 text-base font-bold text-[#102A43]">
+                <div className="flex justify-between gap-4 pt-2 border-t border-[#E8DFCE]/70 text-base font-bold text-[#0B1F3A]">
                   <span>Total Estimated Fare</span>
                   <span className="tabular-nums">{formatINR(fareEstimate.totalEstimatedFare)}</span>
                 </div>
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="p-3 rounded-lg bg-[#F5F7FA]">
-                  <p className="font-semibold text-[#102A43] mb-1">Included in this price:</p>
+                <div className="p-3 rounded-lg bg-[#FBF8F1] border border-[#E8DFCE]">
+                  <p className="font-semibold text-[#0B1F3A] mb-1">Included in this price:</p>
                   <ul className="space-y-1 text-slate-600">
                     {fareEstimate.includedItems.map((i) => (
                       <li key={i}>• {i}</li>
@@ -1048,13 +1048,13 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
 
         {/* STAGE 4: Confirmation & Receipt */}
         {stage === 4 && createdBooking && (
-          <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-2xl mx-auto text-center space-y-5">
+          <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-8 max-w-2xl mx-auto text-center space-y-5">
             <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
             <div>
-              <p className="text-xs font-semibold text-[#2563EB]">
+              <p className="text-xs font-semibold text-[#9A6506]">
                 Booking Reference: <span className="font-mono">{createdBooking.bookingCode}</span>
               </p>
-              <h2 className="text-2xl font-bold text-[#102A43] mt-1">
+              <h2 className="text-2xl font-bold text-[#0B1F3A] mt-1">
                 {createdBooking.paymentStatus === 'Unpaid'
                   ? 'Booking Request Submitted'
                   : 'Booking Confirmed & Payment Verified'}
@@ -1064,18 +1064,18 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left bg-[#F5F7FA] p-4 rounded-xl text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left bg-[#FBF8F1] border border-[#E8DFCE] p-4 rounded-xl text-xs">
               <div>
                 <p className="text-slate-500">Booking Status</p>
-                <p className="font-bold text-[#102A43] mt-0.5">{createdBooking.bookingStatus}</p>
+                <p className="font-bold text-[#0B1F3A] mt-0.5">{createdBooking.bookingStatus}</p>
               </div>
               <div>
                 <p className="text-slate-500">Payment Status</p>
-                <p className="font-bold text-[#102A43] mt-0.5">{createdBooking.paymentStatus}</p>
+                <p className="font-bold text-[#0B1F3A] mt-0.5">{createdBooking.paymentStatus}</p>
               </div>
               <div>
                 <p className="text-slate-500">Total Fare</p>
-                <p className="font-bold text-[#102A43] tabular-nums mt-0.5">{formatINR(createdBooking.totalFare)}</p>
+                <p className="font-bold text-[#0B1F3A] tabular-nums mt-0.5">{formatINR(createdBooking.totalFare)}</p>
               </div>
               <div>
                 <p className="text-slate-500">Paid Online</p>
@@ -1085,8 +1085,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
 
             {createdBooking.driverName && (
               <p className="text-xs text-slate-600 flex items-center justify-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#2563EB]" />
-                Assigned Chauffeur: <strong className="text-[#102A43]">{createdBooking.driverName}</strong> ({createdBooking.driverPhone})
+                <Calendar className="w-4 h-4 text-[#9A6506]" />
+                Assigned Chauffeur: <strong className="text-[#0B1F3A]">{createdBooking.driverName}</strong> ({createdBooking.driverPhone})
               </p>
             )}
 
@@ -1094,22 +1094,22 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               <button
                 type="button"
                 onClick={() => downloadBookingInvoicePdf(createdBooking, settings)}
-                className="px-5 py-2.5 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg flex items-center gap-2 cursor-pointer"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 text-[#F3BA42]" />
                 Download PDF Invoice
               </button>
               <button
                 type="button"
                 onClick={onGoToDashboard}
-                className="px-5 py-2.5 bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] text-sm font-semibold rounded-lg cursor-pointer"
+                className="px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
               >
                 Open Customer Dashboard
               </button>
               <button
                 type="button"
                 onClick={handleResetWizard}
-                className="px-5 py-2.5 border border-slate-200 hover:bg-[#F5F7FA] text-slate-700 text-sm font-semibold rounded-lg cursor-pointer"
+                className="px-5 py-2.5 border border-[#E8DFCE] hover:bg-[#FBF8F1] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
               >
                 Book Another Vehicle
               </button>
@@ -1120,19 +1120,19 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
 
       {/* Razorpay Test Mode Checkout Modal (when live Razorpay env keys are not set) */}
       {testCheckoutOrder && createdBooking && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/70 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full overflow-hidden shadow-2xl">
-            <div className="bg-[#102A43] text-white px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-[#0B1F3A]/75 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl border border-[#E8DFCE] max-w-md w-full overflow-hidden shadow-2xl">
+            <div className="bg-[#0B1F3A] border-b-2 border-[#C88A14] text-white px-6 py-4 flex items-center justify-between">
               <div>
-                <p className="text-xs text-blue-200">Razorpay Secure Checkout (Test Mode)</p>
+                <p className="text-xs text-[#F3BA42]">Razorpay Secure Checkout (Test Mode)</p>
                 <h3 className="text-base font-bold">{companyName}</h3>
               </div>
-              <p className="text-lg font-bold tabular-nums">{formatINR(testCheckoutOrder.amountInr)}</p>
+              <p className="text-lg font-bold tabular-nums text-[#F3BA42]">{formatINR(testCheckoutOrder.amountInr)}</p>
             </div>
             <div className="p-6 space-y-4">
-              <div className="text-xs text-slate-600 space-y-1 bg-[#F5F7FA] p-3.5 rounded-lg">
-                <p>Order ID: <span className="font-mono text-[#102A43]">{testCheckoutOrder.orderId}</span></p>
-                <p>Booking: <span className="font-mono text-[#102A43]">{testCheckoutOrder.bookingCode}</span></p>
+              <div className="text-xs text-slate-600 space-y-1 bg-[#FBF8F1] border border-[#E8DFCE] p-3.5 rounded-lg">
+                <p>Order ID: <span className="font-mono text-[#0B1F3A]">{testCheckoutOrder.orderId}</span></p>
+                <p>Booking: <span className="font-mono text-[#0B1F3A]">{testCheckoutOrder.bookingCode}</span></p>
                 <p>Customer: {testCheckoutOrder.customerName} ({testCheckoutOrder.customerPhone})</p>
               </div>
               <p className="text-xs text-slate-500 flex items-center gap-1.5">
@@ -1143,7 +1143,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 <button
                   type="button"
                   onClick={() => setTestCheckoutOrder(null)}
-                  className="flex-1 py-2.5 px-4 bg-[#F5F7FA] text-[#102A43] text-sm font-semibold rounded-lg cursor-pointer"
+                  className="flex-1 py-2.5 px-4 bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1157,7 +1157,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       testCheckoutOrder
                     )
                   }
-                  className="flex-1 py-2.5 px-4 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
+                  className="flex-1 py-2.5 px-4 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
                 >
                   {verifyingPayment ? 'Verifying...' : `Authorize ${formatINR(testCheckoutOrder.amountInr)}`}
                 </button>

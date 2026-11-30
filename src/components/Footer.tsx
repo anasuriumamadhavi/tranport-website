@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
   const mailHref = email.includes('@') ? `mailto:${email}` : undefined;
 
   return (
-    <footer className="bg-[#102A43] text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#0B1F3A] text-slate-300 border-t-2 border-[#C88A14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-10 md:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-10">
           {/* Brand Summary */}
@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
                 src={logoUrl}
                 alt={`${companyName} logo`}
                 referrerPolicy="no-referrer"
-                className="h-12 w-12 md:h-16 md:w-16 object-contain bg-white rounded-xl p-1 ring-2 ring-[#F59E0B]/40 shadow-md shrink-0"
+                className="h-12 w-12 md:h-16 md:w-16 object-contain bg-[#FBF8F1] rounded-xl p-1 ring-2 ring-[#E0A326]/65 shadow-md shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-lg md:text-xl font-extrabold text-white tracking-tight leading-snug">
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
                     return (
                       <>
                         {match[1]}
-                        <span className="text-[#F59E0B]">{match[2]}</span>
+                        <span className="text-[#E0A326]">{match[2]}</span>
                         {match[3]}
                       </>
                     );
@@ -173,16 +173,16 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
           </div>
 
           {/* Dispatch Desk Contact */}
-          <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 md:bg-transparent md:border-0 md:rounded-none md:p-0">
-            <p className="text-xs md:text-sm font-semibold text-white mb-2 md:mb-4">{hours}</p>
+          <div className="bg-white/[0.04] border border-[#E0A326]/20 rounded-xl p-4 md:bg-transparent md:border-0 md:rounded-none md:p-0">
+            <p className="text-xs md:text-sm font-semibold text-[#F3BA42] mb-2 md:mb-4">{hours}</p>
             <ul className="space-y-1.5 md:space-y-2.5 text-[13px] md:text-sm text-slate-300">
               <li>
                 {telHref ? (
                   <a
                     href={telHref}
-                    className="inline-flex items-center gap-2 min-h-[40px] md:min-h-0 text-white md:text-slate-300 hover:text-white font-semibold md:font-normal tabular-nums transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[40px] md:min-h-0 text-white md:text-slate-300 hover:text-[#F3BA42] font-semibold md:font-normal tabular-nums transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#F59E0B] shrink-0 md:hidden" />
+                    <Phone className="w-4 h-4 text-[#E0A326] shrink-0 md:hidden" />
                     {phone}
                   </a>
                 ) : (
@@ -193,9 +193,9 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
                 {mailHref ? (
                   <a
                     href={mailHref}
-                    className="inline-flex items-center gap-2 min-h-[40px] md:min-h-0 break-all hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[40px] md:min-h-0 break-all hover:text-[#F3BA42] transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-[#F59E0B] shrink-0 md:hidden" />
+                    <Mail className="w-4 h-4 text-[#E0A326] shrink-0 md:hidden" />
                     {email}
                   </a>
                 ) : (
@@ -203,14 +203,14 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
                 )}
               </li>
               <li className="flex items-start gap-2 pt-1 md:pt-0 text-xs md:text-sm text-slate-300 leading-relaxed">
-                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5 md:hidden" />
+                <MapPin className="w-4 h-4 text-[#E0A326] shrink-0 mt-0.5 md:hidden" />
                 <span>{address}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-7 pt-5 md:mt-12 md:pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 text-xs text-slate-400 pr-14 sm:pr-0">
+        <div className="mt-7 pt-5 md:mt-12 md:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 text-xs text-slate-400 pr-14 sm:pr-0">
           <p>© {new Date().getFullYear()} {companyName}. All rights reserved.</p>
           <p>Transparent owned-fleet operations · Direct booking with no broker markups.</p>
         </div>

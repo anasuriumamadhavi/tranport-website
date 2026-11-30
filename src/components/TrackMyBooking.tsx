@@ -249,10 +249,10 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
   const currentStageIndex = tracking?.stageIndex ?? 0;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+    <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-[#102A43]">Track My Booking</h2>
+          <h2 className="text-lg font-bold text-[#0B1F3A]">Track My Booking</h2>
           <p className="text-xs text-slate-500 mt-1">
             Enter your Booking ID to follow real-time dispatch progress from Confirmation through Completion.
           </p>
@@ -263,7 +263,7 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
             <span className="inline-flex items-center gap-1.5 text-slate-600 font-medium">
               <span
                 className={`w-2 h-2 rounded-full ${
-                  streamConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                  streamConnected ? 'bg-emerald-500 animate-pulse' : 'bg-[#E0A326]'
                 }`}
                 aria-hidden="true"
               />
@@ -274,7 +274,7 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
               onClick={() => void fetchSnapshot(trackedCode)}
               disabled={loading}
               aria-label="Refresh booking status"
-              className="px-2.5 py-1.5 text-xs font-semibold text-[#102A43] bg-[#F5F7FA] hover:bg-slate-200 border border-slate-200 rounded-lg inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+              className="px-2.5 py-1.5 text-xs font-semibold text-[#0B1F3A] bg-[#FBF8F1] hover:bg-[#F4EAD2] border border-[#E8DFCE] rounded-lg inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
@@ -295,13 +295,13 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
             onChange={(e) => setInputCode(e.target.value)}
             placeholder="Enter Booking ID (e.g. VF-2026-1042)"
             maxLength={60}
-            className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono uppercase placeholder:normal-case placeholder:font-sans border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+            className="w-full min-h-[44px] px-3.5 py-2.5 text-sm font-mono uppercase placeholder:normal-case placeholder:font-sans border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/30 focus:border-[#C88A14]"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="min-h-[44px] px-5 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          className="min-h-[44px] px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
           <Search className="w-4 h-4" />
           {loading ? 'Checking...' : 'Track Trip'}
@@ -321,8 +321,8 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
               }}
               className={`px-2.5 py-1 rounded-lg font-mono font-semibold border transition-colors cursor-pointer ${
                 trackedCode === code
-                  ? 'bg-[#102A43] text-white border-[#102A43]'
-                  : 'bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] border-slate-200'
+                  ? 'bg-[#0B1F3A] text-[#F3BA42] border-[#C88A14]/60'
+                  : 'bg-[#FBF8F1] hover:bg-[#F4EAD2] text-[#0B1F3A] border-[#E8DFCE]'
               }`}
             >
               {code}
@@ -342,14 +342,14 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
       )}
 
       {tracking && (
-        <div className="pt-4 border-t border-slate-200 space-y-5">
+        <div className="pt-4 border-t border-[#E8DFCE] space-y-5">
           {/* Summary Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F5F7FA] border border-slate-200 rounded-xl p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FBF8F1] border border-[#E8DFCE] rounded-xl p-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-mono font-bold text-[#2563EB]">{tracking.bookingCode}</span>
+                <span className="font-mono font-bold text-[#9A6506]">{tracking.bookingCode}</span>
                 <span className="text-slate-300" aria-hidden="true">·</span>
-                <span className="font-semibold text-[#102A43]">{tracking.stage}</span>
+                <span className="font-semibold text-[#0B1F3A]">{tracking.stage}</span>
                 {tracking.bookingStatus !== tracking.stage && (
                   <>
                     <span className="text-slate-300" aria-hidden="true">·</span>
@@ -357,7 +357,7 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                   </>
                 )}
               </div>
-              <h3 className="text-base font-bold text-[#102A43]">
+              <h3 className="text-base font-bold text-[#0B1F3A]">
                 {tracking.vehicleName}{' '}
                 <span className="text-xs font-medium text-slate-500">({tracking.vehicleCategory})</span>
               </h3>
@@ -369,14 +369,14 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
 
             <div className="text-left sm:text-right text-xs text-slate-500 tabular-nums">
               <p>Last status update</p>
-              <p className="font-semibold text-[#102A43] mt-0.5">{formatLiveTime(tracking.updatedAt)}</p>
+              <p className="font-semibold text-[#0B1F3A] mt-0.5">{formatLiveTime(tracking.updatedAt)}</p>
             </div>
           </div>
 
           {/* Pending / Cancelled / Rejected Banner */}
           {tracking.stage === 'Pending' && (
             <div className="bg-amber-50 border border-amber-200 text-amber-950 px-4 py-3 rounded-lg text-xs flex items-start gap-2.5">
-              <Clock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <Clock className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
               <span>
                 <strong>Awaiting Dispatch Confirmation:</strong> Our team is verifying vehicle availability. This view will advance automatically once Confirmed.
               </span>
@@ -385,7 +385,7 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
 
           {tracking.stage === 'Cancellation Requested' && (
             <div className="bg-amber-50 border border-amber-200 text-amber-950 px-4 py-3 rounded-lg text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
               <span>
                 <strong>Cancellation Requested:</strong> Dispatch is reviewing your cancellation request.
               </span>
@@ -431,17 +431,17 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                             isCompleted
                               ? 'bg-emerald-600 border-emerald-600 text-white'
                               : isCurrent
-                              ? 'bg-[#2563EB] border-[#2563EB] text-white ring-4 ring-[#2563EB]/15'
-                              : 'bg-white border-slate-300 text-slate-400'
+                              ? 'bg-[#0B1F3A] border-[#C88A14] text-[#F3BA42] ring-4 ring-[#C88A14]/20'
+                              : 'bg-white border-[#E8DFCE] text-slate-400'
                           }`}
                         >
                           {item.icon}
                         </div>
                         {index < TRACKING_STAGES.length - 1 && (
-                          <div className="flex-1 h-0.5 mx-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div className="flex-1 h-0.5 mx-2 bg-[#E8DFCE] rounded-full overflow-hidden">
                             <div
                               className={`h-full transition-all duration-300 ${
-                                hasNextReached ? 'w-full bg-emerald-600' : isCurrent ? 'w-1/2 bg-[#2563EB]' : 'w-0'
+                                hasNextReached ? 'w-full bg-emerald-600' : isCurrent ? 'w-1/2 bg-[#C88A14]' : 'w-0'
                               }`}
                             />
                           </div>
@@ -449,7 +449,7 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                       </div>
                       <p
                         className={`text-sm font-bold ${
-                          isReached ? 'text-[#102A43]' : 'text-slate-400'
+                          isReached ? 'text-[#0B1F3A]' : 'text-slate-400'
                         }`}
                       >
                         {item.title}
@@ -475,8 +475,8 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                             isCompleted
                               ? 'bg-emerald-600 border-emerald-600 text-white'
                               : isCurrent
-                              ? 'bg-[#2563EB] border-[#2563EB] text-white ring-4 ring-[#2563EB]/15'
-                              : 'bg-white border-slate-300 text-slate-400'
+                              ? 'bg-[#0B1F3A] border-[#C88A14] text-[#F3BA42] ring-4 ring-[#C88A14]/20'
+                              : 'bg-white border-[#E8DFCE] text-slate-400'
                           }`}
                         >
                           {item.icon}
@@ -484,13 +484,13 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                         {index < TRACKING_STAGES.length - 1 && (
                           <div
                             className={`w-0.5 flex-1 my-1 ${
-                              currentStageIndex > item.stepNumber ? 'bg-emerald-600' : 'bg-slate-200'
+                              currentStageIndex > item.stepNumber ? 'bg-emerald-600' : 'bg-[#E8DFCE]'
                             }`}
                           />
                         )}
                       </div>
                       <div className="pb-3">
-                        <p className={`text-sm font-bold ${isReached ? 'text-[#102A43]' : 'text-slate-400'}`}>
+                        <p className={`text-sm font-bold ${isReached ? 'text-[#0B1F3A]' : 'text-slate-400'}`}>
                           {item.title}
                         </p>
                         <p className="text-xs text-slate-500 mt-0.5">{item.subtitle}</p>
@@ -503,16 +503,16 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
           )}
 
           {/* Chauffeur & Route Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 text-xs">
-            <div className="bg-[#F5F7FA] rounded-lg p-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E8DFCE]/70 text-xs">
+            <div className="bg-[#FBF8F1] border border-[#E8DFCE]/70 rounded-lg p-3.5">
               <p className="text-slate-500 font-medium">Chauffeur Assignment</p>
               {tracking.isOwnerView && tracking.driverName ? (
                 <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold text-[#102A43]">{tracking.driverName}</span>
+                  <span className="font-bold text-[#0B1F3A]">{tracking.driverName}</span>
                   {tracking.driverPhone && (
                     <a
                       href={`tel:${tracking.driverPhone.replace(/[^+\d]/g, '')}`}
-                      className="text-[#2563EB] font-semibold hover:underline inline-flex items-center gap-1 tabular-nums"
+                      className="text-[#9A6506] font-semibold hover:underline inline-flex items-center gap-1 tabular-nums"
                     >
                       <Phone className="w-3 h-3" />
                       {tracking.driverPhone}
@@ -520,18 +520,18 @@ export const TrackMyBooking: React.FC<TrackMyBookingProps> = ({
                   )}
                 </div>
               ) : (
-                <p className="font-semibold text-[#102A43] mt-1">
+                <p className="font-semibold text-[#0B1F3A] mt-1">
                   {tracking.driverAssigned ? 'Chauffeur assigned to your trip' : 'Will be assigned prior to dispatch'}
                 </p>
               )}
             </div>
 
-            <div className="bg-[#F5F7FA] rounded-lg p-3.5">
+            <div className="bg-[#FBF8F1] border border-[#E8DFCE]/70 rounded-lg p-3.5">
               <p className="text-slate-500 font-medium">
                 {tracking.isOwnerView ? 'Trip Route' : 'Passenger Privacy Protection'}
               </p>
               {tracking.isOwnerView && tracking.pickupLocation ? (
-                <p className="font-semibold text-[#102A43] mt-1">
+                <p className="font-semibold text-[#0B1F3A] mt-1">
                   {tracking.pickupLocation} → {tracking.dropLocation}
                 </p>
               ) : (

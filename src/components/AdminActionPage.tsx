@@ -196,19 +196,19 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
     (preview?.action || linkCheck?.action) === 'confirm';
 
   return (
-    <section className="py-12 bg-[#F5F7FA] min-h-[82vh]">
+    <section className="py-12 bg-[#FBF8F1] min-h-[82vh]">
       <div className="max-w-2xl mx-auto px-4 space-y-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
-          <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-6 shadow-xs space-y-5">
+          <div className="flex items-start justify-between gap-4 border-b border-[#E8DFCE]/70 pb-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#FDF6E3] border border-[#E8DFCE] text-[#9A6506] flex items-center justify-center shrink-0">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-lg font-bold text-[#102A43]">
+                <h1 className="text-lg font-bold text-[#0B1F3A]">
                   Secure Dispatch Action Verification
                 </h1>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Single-use administrator approval &amp; rejection workflow · Vizag Jagan Travels
                 </p>
               </div>
@@ -216,7 +216,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
             <button
               type="button"
               onClick={onExit}
-              className="text-xs font-semibold text-slate-500 hover:text-[#102A43] cursor-pointer"
+              className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Back to Home
             </button>
@@ -251,7 +251,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
               <button
                 type="button"
                 onClick={onLogout}
-                className="px-4 py-2 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
                 Sign Out &amp; Sign In as Administrator
               </button>
@@ -262,7 +262,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                 <div
                   className={`p-3.5 rounded-lg border text-xs ${
                     linkCheck.status === 'ready'
-                      ? 'bg-blue-50/70 border-blue-200 text-[#102A43]'
+                      ? 'bg-[#FDF6E3] border-[#E8DFCE] text-[#0B1F3A]'
                       : 'bg-amber-50 border-amber-200 text-amber-900'
                   }`}
                 >
@@ -286,15 +286,15 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleAdminSignIn} className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#102A43]">
-                    <Lock className="w-4 h-4 text-[#2563EB]" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0B1F3A]">
+                    <Lock className="w-4 h-4 text-[#9A6506]" />
                     <span>Sign In with Administrator Credentials to Continue</span>
                   </div>
 
                   {maskedAdminEmail && !envPasscodeConfigured && (
-                    <p className="text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200 rounded-lg px-3 py-2">
+                    <p className="text-xs text-slate-600 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg px-3 py-2">
                       Registered Admin Account:{' '}
-                      <span className="font-mono font-semibold text-[#102A43]">
+                      <span className="font-mono font-semibold text-[#0B1F3A]">
                         {maskedAdminEmail}
                       </span>
                     </p>
@@ -311,7 +311,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="jagantravelsvizag@gmail.com"
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                       />
                     </div>
                   )}
@@ -327,13 +327,13 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                        className="w-full px-3.5 py-2.5 pr-10 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#102A43] cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#0B1F3A] cursor-pointer"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -349,7 +349,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                   <button
                     type="submit"
                     disabled={authLoading}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {authLoading ? 'Verifying Administrator...' : 'Verify Admin Login & Review'}
                   </button>
@@ -366,16 +366,16 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenDashboard(targetTab)}
-                className="px-4 py-2 bg-[#102A43] text-white rounded-lg font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white rounded-lg font-semibold cursor-pointer"
               >
                 Open Admin Dashboard
               </button>
             </div>
           ) : preview ? (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F5F7FA] border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg px-3.5 py-2.5 text-xs">
                 <span className="text-slate-600">
-                  Signed in as <strong className="text-[#102A43]">{user.email}</strong> (Role:{' '}
+                  Signed in as <strong className="text-[#0B1F3A]">{user.email}</strong> (Role:{' '}
                   <strong className="uppercase text-emerald-700">{user.role}</strong>)
                 </span>
                 <span
@@ -391,11 +391,11 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
               </div>
 
               {preview.targetType === 'booking' && preview.booking && (
-                <div className="border border-slate-200 rounded-xl p-4 space-y-3 bg-white">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="border border-[#E8DFCE] rounded-xl p-4 space-y-3 bg-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8DFCE]/70 pb-3">
                     <div>
-                      <p className="text-[11px] font-semibold text-slate-500 uppercase">Booking ID</p>
-                      <p className="text-base font-mono font-bold text-[#102A43]">
+                      <p className="text-[11px] font-semibold text-[#9A6506] uppercase">Booking ID</p>
+                      <p className="text-base font-mono font-bold text-[#0B1F3A]">
                         {preview.booking.bookingCode}
                       </p>
                     </div>
@@ -403,7 +403,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                       <p className="text-[11px] font-semibold text-slate-500 uppercase">
                         Current Status
                       </p>
-                      <span className="inline-block mt-0.5 px-2.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-[#102A43]">
+                      <span className="inline-block mt-0.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A]">
                         {preview.booking.bookingStatus}
                       </span>
                     </div>
@@ -411,38 +411,38 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
                     <div className="flex items-start gap-2">
-                      <User className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <User className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-[#102A43]">{preview.booking.customerName}</p>
+                        <p className="font-semibold text-[#0B1F3A]">{preview.booking.customerName}</p>
                         <p className="text-slate-500">{preview.booking.passengerCount} Passengers</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Phone className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <Phone className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
                       <div>
                         <p>{preview.booking.customerPhone}</p>
                         <p className="text-slate-500">{preview.booking.customerEmail}</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-2 sm:col-span-2">
-                      <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
                       <p>
-                        <strong className="text-[#102A43]">{preview.booking.pickupLocation}</strong>{' '}
-                        → <strong className="text-[#102A43]">{preview.booking.dropLocation}</strong>
+                        <strong className="text-[#0B1F3A]">{preview.booking.pickupLocation}</strong>{' '}
+                        → <strong className="text-[#0B1F3A]">{preview.booking.dropLocation}</strong>
                       </p>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Calendar className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                      <Calendar className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
                       <p>
                         {preview.booking.journeyDate} at {preview.booking.journeyTime} ·{' '}
                         {preview.booking.tripType}
                       </p>
                     </div>
                     <div className="text-left sm:text-right">
-                      <p className="font-semibold text-[#102A43]">
+                      <p className="font-semibold text-[#0B1F3A]">
                         {preview.booking.vehicleName} ({preview.booking.vehicleCategory})
                       </p>
-                      <p className="font-bold text-sm text-[#102A43] tabular-nums">
+                      <p className="font-bold text-sm text-[#0B1F3A] tabular-nums">
                         Total: {formatINR(preview.booking.totalFare)} ({preview.booking.paymentStatus})
                       </p>
                     </div>
@@ -451,36 +451,36 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
               )}
 
               {preview.targetType === 'enquiry' && preview.enquiry && (
-                <div className="border border-slate-200 rounded-xl p-4 space-y-3 bg-white">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="border border-[#E8DFCE] rounded-xl p-4 space-y-3 bg-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8DFCE]/70 pb-3">
                     <div>
-                      <p className="text-[11px] font-semibold text-slate-500 uppercase">Enquiry</p>
-                      <p className="text-sm font-bold text-[#102A43]">{preview.enquiry.subject}</p>
+                      <p className="text-[11px] font-semibold text-[#9A6506] uppercase">Enquiry</p>
+                      <p className="text-sm font-bold text-[#0B1F3A]">{preview.enquiry.subject}</p>
                       <p className="text-[11px] font-mono text-slate-500">{preview.enquiry.id}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-[11px] font-semibold text-slate-500 uppercase">
                         Current Status
                       </p>
-                      <span className="inline-block mt-0.5 px-2.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-[#102A43]">
+                      <span className="inline-block mt-0.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A]">
                         {preview.enquiry.status}
                       </span>
                     </div>
                   </div>
                   <div className="space-y-1.5 text-xs text-slate-700">
                     <p className="flex items-center gap-2">
-                      <User className="w-3.5 h-3.5 text-slate-400" />
+                      <User className="w-3.5 h-3.5 text-[#9A6506]" />
                       <strong>{preview.enquiry.name}</strong> · {preview.enquiry.source}
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-slate-400" />
+                      <Phone className="w-3.5 h-3.5 text-[#9A6506]" />
                       {preview.enquiry.phone}
                     </p>
                     <p className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-slate-400" />
+                      <Mail className="w-3.5 h-3.5 text-[#9A6506]" />
                       {preview.enquiry.email}
                     </p>
-                    <div className="mt-2 p-3 bg-[#F5F7FA] rounded-lg text-slate-700">
+                    <div className="mt-2 p-3 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg text-slate-700">
                       {preview.enquiry.message}
                     </div>
                   </div>
@@ -503,7 +503,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDashboard(targetTab)}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     Open Admin Dashboard
                     <ArrowRight className="w-4 h-4" />
@@ -531,7 +531,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDashboard(targetTab)}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     Open Admin Dashboard
                     <ArrowRight className="w-4 h-4" />
@@ -573,7 +573,7 @@ export const AdminActionPage: React.FC<AdminActionPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenDashboard(targetTab)}
-                      className="py-3 px-4 bg-white border border-slate-200 hover:bg-slate-50 text-[#102A43] text-sm font-semibold rounded-lg cursor-pointer"
+                      className="py-3 px-4 bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
                     >
                       Open Dashboard
                     </button>

@@ -479,7 +479,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <MapsProvider>
-        <div className="min-h-screen flex flex-col bg-white text-[#102A43] pb-16 lg:pb-0">
+        <div className="min-h-screen flex flex-col bg-white text-[#0B1F3A] pb-16 lg:pb-0">
           {quotaExceeded && (
             <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
               <span>
@@ -531,14 +531,14 @@ export default function App() {
                     <HeroBannerSlider settings={settings} onNavigate={handleNavigate} />
 
                     {/* Booking Search Bar Strip below Hero Banner */}
-                    <section className="bg-[#F5F7FA] border-b border-slate-200 py-6 sm:py-8">
+                    <section className="bg-[#FBF8F1] border-b border-[#E8DFCE] py-6 sm:py-8">
                       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <motion.form
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                           onSubmit={handleHeroSearch}
-                          className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-slate-200"
+                          className="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-[#E8DFCE] border-t-2 border-t-[#C88A14]"
                         >
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
                             <PlaceAutocompleteInput
@@ -569,7 +569,7 @@ export default function App() {
                                 min={today}
                                 value={heroDate}
                                 onChange={(e) => setHeroDate(e.target.value)}
-                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/30 focus:border-[#C88A14]"
                               />
                             </div>
                             <div>
@@ -581,12 +581,12 @@ export default function App() {
                                 type="time"
                                 value={heroTime}
                                 onChange={(e) => setHeroTime(e.target.value)}
-                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/30 focus:border-[#C88A14]"
                               />
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-slate-100 items-end">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#E8DFCE]/70 items-end">
                             <div>
                               <label htmlFor="hero-type" className="block text-xs font-medium text-slate-600 mb-1.5">
                                 Vehicle Type
@@ -595,7 +595,7 @@ export default function App() {
                                 id="hero-type"
                                 value={heroCategory}
                                 onChange={(e) => setHeroCategory(e.target.value)}
-                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]"
+                                className="w-full min-h-[44px] px-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/30 focus:border-[#C88A14]"
                               >
                                 <option value="All">All Available Vehicles</option>
                                 {activeCategoryNames.map((cat) => (
@@ -615,7 +615,7 @@ export default function App() {
                             />
                             <button
                               type="submit"
-                              className="w-full min-h-[44px] py-2.5 px-5 bg-[#2563EB] hover:bg-[#1d4ed8] active:scale-[0.98] text-white text-sm font-semibold rounded-lg transition-all duration-150 cursor-pointer"
+                              className="w-full min-h-[44px] py-2.5 px-5 bg-[#E0A326] hover:bg-[#D19318] active:scale-[0.98] text-[#0B1F3A] text-sm font-bold rounded-lg shadow-xs transition-all duration-150 cursor-pointer"
                             >
                               Search Available Vehicles
                             </button>
@@ -663,12 +663,12 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="py-16 bg-white border-b border-slate-100"
+                className="py-16 bg-white border-b border-[#E8DFCE]/70"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                     <div>
-                      <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                         Our Owned Fleet Categories
                       </h2>
                       <p className="text-sm text-slate-600 mt-1.5">
@@ -678,7 +678,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('fleet')}
-                      className="text-sm font-semibold text-[#2563EB] hover:underline cursor-pointer"
+                      className="text-sm font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline cursor-pointer"
                     >
                       View Our Vehicles →
                     </button>
@@ -700,16 +700,16 @@ export default function App() {
                           setActivePage('fleet');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="text-left bg-[#F5F7FA] hover:bg-slate-100 border border-slate-200 hover:border-[#2563EB]/40 hover:shadow-sm rounded-xl p-5 transition-colors cursor-pointer flex flex-col justify-between"
+                        className="text-left bg-[#FBF8F1] hover:bg-[#FDF6E3] border border-[#E8DFCE] hover:border-[#C88A14]/70 hover:shadow-sm rounded-xl p-5 transition-colors cursor-pointer flex flex-col justify-between"
                       >
                         <div>
-                          <p className="text-xs font-medium text-[#2563EB] tabular-nums">
+                          <p className="text-xs font-semibold text-[#9A6506] tabular-nums">
                             {cat.fleetGroup} Fleet · {cat.availableCount}/{cat.count} Ready
                           </p>
-                          <h3 className="text-lg font-bold text-[#102A43] mt-1">{cat.category}</h3>
+                          <h3 className="text-lg font-bold text-[#0B1F3A] mt-1">{cat.category}</h3>
                           <p className="text-xs text-slate-600 mt-1">{cat.subtitle}</p>
                         </div>
-                        <p className="text-sm font-bold text-[#102A43] mt-4 pt-3 border-t border-slate-200/80 tabular-nums">
+                        <p className="text-sm font-bold text-[#0B1F3A] mt-4 pt-3 border-t border-[#E8DFCE] tabular-nums">
                           {cat.fleetGroup === 'Bus' && cat.startingPerDayBus
                             ? `From ${formatINR(cat.startingPerDayBus)} / day`
                             : `From ${formatINR(cat.startingPerKm)} / km`}
@@ -726,12 +726,12 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="py-16 bg-[#F5F7FA]"
+                className="py-16 bg-[#FBF8F1]"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                     <div>
-                      <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                         Popular Fleet Vehicles
                       </h2>
                       <p className="text-sm text-slate-600 mt-1.5">
@@ -741,7 +741,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('fleet')}
-                      className="px-4 py-2 text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-[#102A43] rounded-lg transition-all cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 hover:bg-[#FDF6E3] active:scale-[0.98] text-[#0B1F3A] rounded-lg transition-all cursor-pointer"
                     >
                       View Complete Fleet ({vehicles.length})
                     </button>
@@ -750,7 +750,7 @@ export default function App() {
                   {loadingFleet ? (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {[1, 2, 3].map((i) => (
-                        <div key={i} className="h-96 bg-white border border-slate-200 rounded-xl animate-pulse" />
+                        <div key={i} className="h-96 bg-white border border-[#E8DFCE] rounded-xl animate-pulse" />
                       ))}
                     </div>
                   ) : (
@@ -782,12 +782,12 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="py-16 bg-white border-t border-slate-100"
+                className="py-16 bg-white border-t border-[#E8DFCE]/70"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                     <div className="max-w-2xl">
-                      <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                         Transportation Services for Every Occasion
                       </h2>
                       <p className="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -798,14 +798,14 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleNavigate('services')}
-                        className="px-4 py-2 text-xs font-semibold bg-[#F5F7FA] hover:bg-slate-200 active:scale-[0.98] text-[#102A43] rounded-lg whitespace-nowrap transition-all cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] active:scale-[0.98] text-[#0B1F3A] rounded-lg whitespace-nowrap transition-all cursor-pointer"
                       >
                         Services Overview
                       </button>
                       <button
                         type="button"
                         onClick={() => handleNavigate('gallery')}
-                        className="text-sm font-semibold text-[#2563EB] hover:underline whitespace-nowrap cursor-pointer"
+                        className="text-sm font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline whitespace-nowrap cursor-pointer"
                       >
                         Fleet Gallery →
                       </button>
@@ -843,10 +843,10 @@ export default function App() {
                           setActivePage('booking');
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="text-left p-6 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:shadow-sm bg-white transition-all duration-150 cursor-pointer group"
+                        className="text-left p-6 rounded-xl border border-[#E8DFCE] hover:border-[#C88A14] hover:shadow-sm bg-white hover:bg-[#FBF8F1]/60 transition-all duration-150 cursor-pointer group"
                       >
-                        <p className="text-xs font-mono font-semibold text-[#2563EB]">{srv.num}.</p>
-                        <h3 className="text-base font-bold text-[#102A43] mt-1 group-hover:text-[#2563EB] transition-colors">
+                        <p className="text-xs font-mono font-semibold text-[#9A6506]">{srv.num}.</p>
+                        <h3 className="text-base font-bold text-[#0B1F3A] mt-1 group-hover:text-[#9A6506] transition-colors">
                           {srv.title}
                         </h3>
                         <p className="text-xs text-slate-600 mt-2 leading-relaxed">{srv.desc}</p>
@@ -856,18 +856,18 @@ export default function App() {
 
                   {/* Upcoming Services Preview Strip */}
                   {servicesList.some((s) => s.status === 'Upcoming') && (
-                    <div className="mt-10 bg-[#F5F7FA] border border-slate-200 rounded-xl p-6 space-y-5">
+                    <div className="mt-10 bg-[#FBF8F1] border border-[#E8DFCE] rounded-xl p-6 space-y-5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="text-xs font-semibold text-[#F59E0B]">Fleet Expansion Roadmap</p>
-                          <h3 className="text-lg font-bold text-[#102A43] mt-0.5">
+                          <p className="text-xs font-semibold text-[#9A6506]">Fleet Expansion Roadmap</p>
+                          <h3 className="text-lg font-bold text-[#0B1F3A] mt-0.5">
                             Upcoming Services Launching Soon
                           </h3>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleNavigate('services')}
-                          className="text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap cursor-pointer"
+                          className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline whitespace-nowrap cursor-pointer"
                         >
                           Pre-Register Priority Access →
                         </button>
@@ -883,12 +883,12 @@ export default function App() {
                               whileHover={{ y: -2 }}
                               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                               onClick={() => handleNavigate('services')}
-                              className="text-left bg-white border border-slate-200 hover:border-[#2563EB] rounded-lg p-4 transition-colors cursor-pointer"
+                              className="text-left bg-white border border-[#E8DFCE] hover:border-[#C88A14] rounded-lg p-4 transition-colors cursor-pointer"
                             >
-                              <p className="text-[11px] font-mono font-semibold text-[#F59E0B]">
+                              <p className="text-[11px] font-mono font-semibold text-[#9A6506]">
                                 {up.num} · {up.launchWindow || 'Launching Soon'}
                               </p>
-                              <p className="text-sm font-bold text-[#102A43] mt-1">{up.title}</p>
+                              <p className="text-sm font-bold text-[#0B1F3A] mt-1">{up.title}</p>
                               <p className="text-xs text-slate-600 mt-1 line-clamp-2">{up.desc}</p>
                             </motion.button>
                           ))}
@@ -906,12 +906,12 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                  className="py-16 bg-[#F5F7FA] border-t border-slate-200"
+                  className="py-16 bg-[#FBF8F1] border-t border-[#E8DFCE]"
                 >
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                       <div className="max-w-2xl">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                           Curated Travel & Tour Packages
                         </h2>
                         <p className="text-sm text-slate-600 mt-1.5">
@@ -921,7 +921,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleNavigate('packages')}
-                        className="px-4 py-2 text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.98] text-[#102A43] rounded-lg whitespace-nowrap transition-all cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 hover:bg-[#FDF6E3] active:scale-[0.98] text-[#0B1F3A] rounded-lg whitespace-nowrap transition-all cursor-pointer"
                       >
                         Explore All Packages ({packagesList.length})
                       </button>
@@ -941,10 +941,10 @@ export default function App() {
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{ duration: 0.22, delay: Math.min(idx * 0.05, 0.2), ease: [0.16, 1, 0.3, 1] }}
                             whileHover={{ y: -4 }}
-                            className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
+                            className="group bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
                           >
                             <div>
-                              <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                              <div className="aspect-[4/3] bg-[#FBF8F1] overflow-hidden">
                                 <img
                                   src={pkg.imageUrl}
                                   alt={pkg.title}
@@ -953,19 +953,19 @@ export default function App() {
                                 />
                               </div>
                               <div className="p-4 space-y-1.5">
-                                <p className="text-[11px] font-semibold text-[#2563EB] tabular-nums">
+                                <p className="text-[11px] font-semibold text-[#9A6506] tabular-nums">
                                   {pkg.durationLabel} · Up to {pkg.passengerCount} Pax
                                 </p>
-                                <h3 className="text-base font-bold text-[#102A43] leading-snug">
+                                <h3 className="text-base font-bold text-[#0B1F3A] leading-snug">
                                   {pkg.title}
                                 </h3>
                                 <p className="text-xs text-slate-600 line-clamp-2">{pkg.subtitle}</p>
                               </div>
                             </div>
-                            <div className="px-4 pb-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div className="px-4 pb-4 pt-3 border-t border-[#E8DFCE]/70 flex items-center justify-between gap-2">
                               <div>
                                 <p className="text-[11px] text-slate-500">{pkg.recommendedCategory}</p>
-                                <p className="text-sm font-extrabold text-[#102A43] tabular-nums">
+                                <p className="text-sm font-extrabold text-[#0B1F3A] tabular-nums">
                                   {formatINR(pkg.packagePriceInr)}
                                 </p>
                               </div>
@@ -988,7 +988,7 @@ export default function App() {
                                   setActivePage('booking');
                                   window.scrollTo({ top: 0, behavior: 'smooth' });
                                 }}
-                                className="py-2 px-3 bg-[#2563EB] hover:bg-[#1d4ed8] active:scale-[0.98] text-white text-xs font-semibold rounded-lg cursor-pointer transition-all duration-150 whitespace-nowrap"
+                                className="py-2 px-3 bg-[#E0A326] hover:bg-[#D19318] active:scale-[0.98] text-[#0B1F3A] text-xs font-bold rounded-lg cursor-pointer transition-all duration-150 whitespace-nowrap"
                               >
                                 Book Package
                               </button>
@@ -1008,12 +1008,12 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                  className="py-16 bg-white border-t border-slate-100"
+                  className="py-16 bg-white border-t border-[#E8DFCE]/70"
                 >
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                       <div className="max-w-2xl">
-                        <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                           Featured Destinations from Visakhapatnam
                         </h2>
                         <p className="text-sm text-slate-600 mt-1.5">
@@ -1023,7 +1023,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleNavigate('destinations')}
-                        className="px-4 py-2 text-xs font-semibold bg-[#F5F7FA] hover:bg-slate-200 active:scale-[0.98] text-[#102A43] rounded-lg whitespace-nowrap transition-all cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] active:scale-[0.98] text-[#0B1F3A] rounded-lg whitespace-nowrap transition-all cursor-pointer"
                       >
                         Explore All Destinations ({destinationsList.length})
                       </button>
@@ -1043,10 +1043,10 @@ export default function App() {
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{ duration: 0.22, delay: Math.min(idx * 0.05, 0.2), ease: [0.16, 1, 0.3, 1] }}
                             whileHover={{ y: -4 }}
-                            className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
+                            className="group bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
                           >
                             <div>
-                              <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                              <div className="aspect-[4/3] bg-[#FBF8F1] overflow-hidden">
                                 <img
                                   src={dest.imageUrl}
                                   alt={dest.name}
@@ -1055,16 +1055,16 @@ export default function App() {
                                 />
                               </div>
                               <div className="p-4 space-y-1.5">
-                                <p className="text-[11px] font-semibold text-[#2563EB] tabular-nums">
+                                <p className="text-[11px] font-semibold text-[#9A6506] tabular-nums">
                                   {dest.distanceKm} km · {dest.durationText}
                                 </p>
-                                <h3 className="text-base font-bold text-[#102A43] leading-snug">
+                                <h3 className="text-base font-bold text-[#0B1F3A] leading-snug">
                                   {dest.name}
                                 </h3>
                                 <p className="text-xs text-slate-600 line-clamp-2">{dest.description}</p>
                               </div>
                             </div>
-                            <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5">
+                            <div className="px-4 pb-4 pt-2 border-t border-[#E8DFCE]/70 space-y-2.5">
                               <p className="text-[11px] font-medium text-slate-500">
                                 {dest.recommendedCategory} · {dest.startingEstimateLabel}
                               </p>
@@ -1087,7 +1087,7 @@ export default function App() {
                                   setActivePage('booking');
                                   window.scrollTo({ top: 0, behavior: 'smooth' });
                                 }}
-                                className="w-full py-2 px-3 bg-[#102A43] hover:bg-[#1a3c5e] active:scale-[0.98] text-white text-xs font-semibold rounded-lg cursor-pointer transition-all duration-150"
+                                className="w-full py-2 px-3 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 active:scale-[0.98] text-white text-xs font-semibold rounded-lg cursor-pointer transition-all duration-150"
                               >
                                 Book Ride to Route
                               </button>
@@ -1106,12 +1106,12 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="py-16 bg-[#F5F7FA] border-t border-slate-200"
+                className="py-16 bg-[#FBF8F1] border-t border-[#E8DFCE]"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <div className="lg:col-span-5 space-y-4">
-                      <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                         {settings?.whyChooseTitle || `Why Choose ${settings?.companyName || 'Vizag Jagan Travels'}?`}
                       </h2>
                       <p className="text-sm text-slate-600 leading-relaxed">
@@ -1119,14 +1119,14 @@ export default function App() {
                           'Unlike third-party aggregator marketplaces, Vizag Jagan Travels owns, services, and dispatches every car and bus in our inventory. You get predictable quality, accountable drivers, and direct pricing.'}
                       </p>
                       <div className="grid grid-cols-2 gap-4 pt-2">
-                        <div className="bg-white border border-slate-200 rounded-xl p-4">
-                          <p className="text-2xl font-bold text-[#102A43] tabular-nums">
+                        <div className="bg-white border border-[#E8DFCE] border-l-4 border-l-[#C88A14] rounded-xl p-4">
+                          <p className="text-2xl font-bold text-[#0B1F3A] tabular-nums">
                             {settings?.onTimeMetric || '99.4%'}
                           </p>
                           <p className="text-xs text-slate-500 mt-1">On-time dispatch record</p>
                         </div>
-                        <div className="bg-white border border-slate-200 rounded-xl p-4">
-                          <p className="text-2xl font-bold text-[#102A43] tabular-nums">
+                        <div className="bg-white border border-[#E8DFCE] border-l-4 border-l-[#0B1F3A] rounded-xl p-4">
+                          <p className="text-2xl font-bold text-[#0B1F3A] tabular-nums">
                             {settings?.ownedFleetMetric || '100%'}
                           </p>
                           <p className="text-xs text-slate-500 mt-1">Company-owned vehicles</p>
@@ -1137,32 +1137,32 @@ export default function App() {
                     <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {[
                         {
-                          icon: <Wrench className="w-5 h-5 text-[#2563EB]" />,
+                          icon: <Wrench className="w-5 h-5 text-[#9A6506]" />,
                           title: 'Well-Maintained Vehicles',
                           desc: 'Scheduled multi-point garage inspections and sanitized cabins before every trip.',
                         },
                         {
-                          icon: <ShieldCheck className="w-5 h-5 text-[#2563EB]" />,
+                          icon: <ShieldCheck className="w-5 h-5 text-[#9A6506]" />,
                           title: 'Professional Drivers',
                           desc: 'Full-time uniformed chauffeurs with commercial licenses and highway route mastery.',
                         },
                         {
-                          icon: <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />,
+                          icon: <CheckCircle2 className="w-5 h-5 text-[#9A6506]" />,
                           title: 'Affordable Transparent Pricing',
                           desc: 'Clear upfront itemization of included fare vs. actual highway tolls and parking.',
                         },
                         {
-                          icon: <Clock className="w-5 h-5 text-[#2563EB]" />,
+                          icon: <Clock className="w-5 h-5 text-[#9A6506]" />,
                           title: 'On-Time Pickup',
                           desc: 'GPS-tracked vehicle dispatch arriving 15 minutes prior to departure.',
                         },
                         {
-                          icon: <ShieldCheck className="w-5 h-5 text-[#F59E0B]" />,
+                          icon: <ShieldCheck className="w-5 h-5 text-[#C88A14]" />,
                           title: 'Safe & Comfortable Journeys',
                           desc: 'Speed-governed coaches, first-aid kits, and strict dual-driver overnight policies.',
                         },
                         {
-                          icon: <Headphones className="w-5 h-5 text-[#2563EB]" />,
+                          icon: <Headphones className="w-5 h-5 text-[#9A6506]" />,
                           title: '24/7 Customer Support',
                           desc: 'Live human dispatch coordinators reachable via phone or WhatsApp throughout your trip.',
                         },
@@ -1173,10 +1173,10 @@ export default function App() {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.12 }}
                           transition={{ duration: 0.2, delay: Math.min(idx * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }}
-                          className="bg-white border border-slate-200 rounded-xl p-5"
+                          className="bg-white border border-[#E8DFCE] rounded-xl p-5"
                         >
                           <div className="mb-2.5">{item.icon}</div>
-                          <h3 className="text-sm font-bold text-[#102A43]">{item.title}</h3>
+                          <h3 className="text-sm font-bold text-[#0B1F3A]">{item.title}</h3>
                           <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
                         </motion.div>
                       ))}
@@ -1184,8 +1184,8 @@ export default function App() {
                   </div>
 
                   {/* Customer Reviews */}
-                  <div id="reviews" className="pt-8 border-t border-slate-200">
-                    <h3 className="text-xl font-bold text-[#102A43] mb-6">Verified Passenger Reviews</h3>
+                  <div id="reviews" className="pt-8 border-t border-[#E8DFCE]">
+                    <h3 className="text-xl font-bold text-[#0B1F3A] mb-6">Verified Passenger Reviews</h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {reviews.slice(0, 6).map((rev, idx) => (
                         <motion.article
@@ -1194,18 +1194,18 @@ export default function App() {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true, amount: 0.15 }}
                           transition={{ duration: 0.2, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                          className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between"
+                          className="bg-white border border-[#E8DFCE] rounded-xl p-6 flex flex-col justify-between"
                         >
                           <div>
-                            <div className="flex items-center gap-1 text-[#F59E0B] mb-3" aria-label={`${rev.rating} out of 5 stars`}>
+                            <div className="flex items-center gap-1 text-[#E0A326] mb-3" aria-label={`${rev.rating} out of 5 stars`}>
                               {Array.from({ length: rev.rating }).map((_, i) => (
                                 <Star key={i} className="w-4 h-4 fill-current" />
                               ))}
                             </div>
                             <p className="text-sm text-slate-700 leading-relaxed">“{rev.comment}”</p>
                           </div>
-                          <div className="mt-5 pt-4 border-t border-slate-100">
-                            <p className="text-sm font-bold text-[#102A43]">{rev.customerName}</p>
+                          <div className="mt-5 pt-4 border-t border-[#E8DFCE]/70">
+                            <p className="text-sm font-bold text-[#0B1F3A]">{rev.customerName}</p>
                             <p className="text-xs text-slate-500 mt-0.5">
                               {rev.roleOrCity} · {rev.companyOrTrip}
                             </p>
@@ -1224,13 +1224,13 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-                className="py-16 bg-white border-t border-slate-200"
+                className="py-16 bg-white border-t border-[#E8DFCE]"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <div className="lg:col-span-6 space-y-6">
                       <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
                           Contact Dispatch & Custom Quotations
                         </h2>
                         <p className="text-sm text-slate-600 mt-2">
@@ -1239,28 +1239,28 @@ export default function App() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div className="p-4 bg-[#F5F7FA] rounded-xl border border-slate-200">
+                        <div className="p-4 bg-[#FBF8F1] rounded-xl border border-[#E8DFCE]">
                           <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                            <Phone className="w-3.5 h-3.5 text-[#2563EB]" /> {settings?.workingHours || '24/7 Dispatch Phone'}
+                            <Phone className="w-3.5 h-3.5 text-[#9A6506]" /> {settings?.workingHours || '24/7 Dispatch Phone'}
                           </p>
-                          <p className="font-bold text-[#102A43] mt-1 tabular-nums">
+                          <p className="font-bold text-[#0B1F3A] mt-1 tabular-nums">
                             {settings?.supportPhone || '+91 891 274 8800'}
                           </p>
                         </div>
-                        <div className="p-4 bg-[#F5F7FA] rounded-xl border border-slate-200">
+                        <div className="p-4 bg-[#FBF8F1] rounded-xl border border-[#E8DFCE]">
                           <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                            <Mail className="w-3.5 h-3.5 text-[#2563EB]" /> Bookings Email
+                            <Mail className="w-3.5 h-3.5 text-[#9A6506]" /> Bookings Email
                           </p>
-                          <p className="font-bold text-[#102A43] mt-1">
+                          <p className="font-bold text-[#0B1F3A] mt-1">
                             {settings?.supportEmail || 'dispatch@vizagjagantravels.com'}
                           </p>
                         </div>
-                        <div className="p-4 bg-[#F5F7FA] rounded-xl border border-slate-200 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                        <div className="p-4 bg-[#FBF8F1] rounded-xl border border-[#E8DFCE] sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                              <MapPin className="w-3.5 h-3.5 text-[#2563EB]" /> Central Garage & Dispatch Hub
+                              <MapPin className="w-3.5 h-3.5 text-[#9A6506]" /> Central Garage & Dispatch Hub
                             </p>
-                            <p className="font-semibold text-[#102A43] mt-1 text-xs sm:text-sm">
+                            <p className="font-semibold text-[#0B1F3A] mt-1 text-xs sm:text-sm">
                               {settings?.businessAddress || 'Dwaraka Nagar Main Road, Visakhapatnam, AP 530016'}
                             </p>
                           </div>
@@ -1274,9 +1274,9 @@ export default function App() {
                             WhatsApp Desk
                           </a>
                         </div>
-                        <div className="p-4 bg-[#F5F7FA] rounded-xl border border-slate-200 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                        <div className="p-4 bg-[#FBF8F1] rounded-xl border border-[#E8DFCE] sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="text-xs font-semibold text-[#102A43]">Official Social Media Channels</p>
+                            <p className="text-xs font-semibold text-[#0B1F3A]">Official Social Media Channels</p>
                             <p className="text-[11px] text-slate-500 mt-0.5">
                               Tap any symbol to follow updates, fleet reels, or message dispatch directly.
                             </p>
@@ -1295,9 +1295,9 @@ export default function App() {
 
                     <form
                       onSubmit={handleContactSubmit}
-                      className="lg:col-span-6 bg-[#F5F7FA] border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4"
+                      className="lg:col-span-6 bg-[#FBF8F1] border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-6 sm:p-8 space-y-4"
                     >
-                      <h3 className="text-lg font-bold text-[#102A43]">Send a Direct Enquiry</h3>
+                      <h3 className="text-lg font-bold text-[#0B1F3A]">Send a Direct Enquiry</h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-medium text-slate-600 mb-1">Full Name *</label>
@@ -1306,7 +1306,7 @@ export default function App() {
                             required
                             value={contactName}
                             onChange={(e) => setContactName(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg"
+                            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                           />
                         </div>
                         <div>
@@ -1316,7 +1316,7 @@ export default function App() {
                             required
                             value={contactPhone}
                             onChange={(e) => setContactPhone(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg"
+                            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                           />
                         </div>
                       </div>
@@ -1326,7 +1326,7 @@ export default function App() {
                           type="email"
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                         />
                       </div>
                       <div>
@@ -1337,7 +1337,7 @@ export default function App() {
                           value={contactMessage}
                           onChange={(e) => setContactMessage(e.target.value)}
                           placeholder="Tell us your pickup city, destination, travel dates, and passenger count..."
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                         />
                       </div>
 
@@ -1349,7 +1349,7 @@ export default function App() {
 
                       <button
                         type="submit"
-                        className="w-full py-3 px-5 bg-[#102A43] hover:bg-[#1a3c5e] active:scale-[0.99] text-white text-sm font-semibold rounded-lg transition-all cursor-pointer"
+                        className="w-full py-3 px-5 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 active:scale-[0.99] text-[#F3BA42] text-sm font-bold rounded-lg transition-all cursor-pointer"
                       >
                         Submit Travel Enquiry
                       </button>
@@ -1362,11 +1362,11 @@ export default function App() {
 
           {/* DEDICATED VEHICLE LISTING PAGE (Our Vehicles) */}
           {isListingPage && (
-            <section className="py-10 bg-[#F5F7FA] min-h-[82vh]">
+            <section className="py-10 bg-[#FBF8F1] min-h-[82vh]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="bg-white border border-[#E8DFCE] border-l-4 border-l-[#C88A14] rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[#102A43]">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
                       Complete Company-Owned Fleet
                     </h1>
                     <p className="text-sm text-slate-600 mt-1">
@@ -1376,13 +1376,13 @@ export default function App() {
                 </div>
 
                 {/* Filter Bar */}
-                <div className="bg-white border border-slate-200 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                <div className="bg-white border border-[#E8DFCE] rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                   <div>
                     <label className="block text-xs font-medium text-slate-600 mb-1">Vehicle Category</label>
                     <select
                       value={filterCategory}
                       onChange={(e) => setFilterCategory(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                     >
                       <option value="">All Categories</option>
                       {categories.map((c) => (
@@ -1398,7 +1398,7 @@ export default function App() {
                     <select
                       value={filterMinSeats}
                       onChange={(e) => setFilterMinSeats(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                     >
                       <option value={0}>Any Capacity</option>
                       <option value={4}>4+ Passengers</option>
@@ -1414,7 +1414,7 @@ export default function App() {
                     <select
                       value={filterAc}
                       onChange={(e) => setFilterAc(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                     >
                       <option value="">AC & Non-AC</option>
                       <option value="true">Air Conditioned (AC)</option>
@@ -1427,7 +1427,7 @@ export default function App() {
                     <select
                       value={filterMaxPrice}
                       onChange={(e) => setFilterMaxPrice(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg focus:outline-none focus:border-[#C88A14]"
                     >
                       <option value={0}>No Price Limit</option>
                       <option value={20}>Up to ₹20 / km</option>
@@ -1437,12 +1437,12 @@ export default function App() {
                   </div>
 
                   <div className="flex items-center justify-between gap-3">
-                    <label className="flex items-center gap-2 text-xs font-medium text-[#102A43] cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs font-medium text-[#0B1F3A] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={filterAvailableOnly}
                         onChange={(e) => setFilterAvailableOnly(e.target.checked)}
-                        className="rounded border-slate-300"
+                        className="rounded border-slate-300 accent-[#C88A14]"
                       />
                       Available Only
                     </label>
@@ -1455,7 +1455,7 @@ export default function App() {
                         setFilterMaxPrice(0);
                         setFilterAvailableOnly(false);
                       }}
-                      className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline cursor-pointer"
                     >
                       Reset
                     </button>
@@ -1463,8 +1463,8 @@ export default function App() {
                 </div>
 
                 {filteredListingVehicles.length === 0 ? (
-                  <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-                    <p className="text-base font-bold text-[#102A43]">No vehicles match these filters</p>
+                  <div className="bg-white border border-[#E8DFCE] rounded-xl p-12 text-center">
+                    <p className="text-base font-bold text-[#0B1F3A]">No vehicles match these filters</p>
                     <p className="text-xs text-slate-500 mt-1">Clear one or more filters to view all owned vehicles.</p>
                   </div>
                 ) : (

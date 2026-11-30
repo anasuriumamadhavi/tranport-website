@@ -76,12 +76,12 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
     <section className="bg-white min-h-[85vh] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Gallery Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E8DFCE] pb-8">
           <div className="max-w-2xl space-y-2.5">
-            <p className="text-xs font-semibold tracking-wide text-[#2563EB]">
+            <p className="text-xs font-semibold tracking-wide text-[#9A6506]">
               Fleet & Dispatch Photography · {companyName}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] tracking-tight">
               Inside Our Owned Fleet & Real Dispatches
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -93,14 +93,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
             <button
               type="button"
               onClick={onExploreServices}
-              className="px-4 py-2.5 bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2.5 bg-[#FBF8F1] hover:bg-[#F4EAD2] border border-[#E8DFCE] text-[#0B1F3A] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               View All 9 Services
             </button>
             <button
               type="button"
               onClick={() => onBookCategory()}
-              className="px-4 py-2.5 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               Book a Vehicle
             </button>
@@ -125,8 +125,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                 }}
                 className={`px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-[#102A43] text-white'
-                    : 'bg-[#F5F7FA] hover:bg-slate-200 text-slate-700'
+                    ? 'bg-[#0B1F3A] text-[#F3BA42]'
+                    : 'bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] text-[#0B1F3A]'
                 }`}
               >
                 {cat} ({count})
@@ -137,8 +137,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
 
         {/* Gallery Bento Grid */}
         {filtered.length === 0 ? (
-          <div className="bg-[#F5F7FA] border border-slate-200 rounded-xl p-12 text-center">
-            <p className="text-base font-bold text-[#102A43]">No photos in this category yet</p>
+          <div className="bg-[#FBF8F1] border border-[#E8DFCE] rounded-xl p-12 text-center">
+            <p className="text-base font-bold text-[#0B1F3A]">No photos in this category yet</p>
             <p className="text-xs text-slate-500 mt-1">Select All to inspect our complete fleet portfolio.</p>
           </div>
         ) : (
@@ -149,20 +149,20 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               return (
                 <article
                   key={item.id}
-                  className={`group flex flex-col justify-between bg-white border border-slate-200 rounded-xl overflow-hidden transition-shadow hover:shadow-md ${
+                  className={`group flex flex-col justify-between bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden transition-shadow hover:shadow-md ${
                     isWide ? 'md:col-span-2' : ''
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setLightboxIdx(idx)}
-                    className={`relative w-full overflow-hidden bg-slate-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+                    className={`relative w-full overflow-hidden bg-[#FBF8F1] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C88A14] ${
                       isWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
                     }`}
                     aria-label={`Open full view of ${item.title}`}
                   >
                     {isBroken ? (
-                      <div className="w-full h-full flex items-center justify-center bg-[#102A43] text-white text-xs font-semibold p-4 text-center">
+                      <div className="w-full h-full flex items-center justify-center bg-[#0B1F3A] text-[#F3BA42] text-xs font-semibold p-4 text-center">
                         {item.title}
                       </div>
                     ) : (
@@ -176,25 +176,25 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     )}
-                    <span className="absolute bottom-3 right-3 p-2 rounded-lg bg-[#102A43]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute bottom-3 right-3 p-2 rounded-lg bg-[#0B1F3A]/85 text-[#F3BA42] opacity-0 group-hover:opacity-100 transition-opacity">
                       <Expand className="w-4 h-4" />
                     </span>
                   </button>
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-medium text-[#2563EB]">
+                      <p className="text-[11px] font-semibold text-[#9A6506]">
                         {item.category} · {item.routeOrContext}
                       </p>
-                      <h2 className="text-base font-bold text-[#102A43] mt-1">{item.title}</h2>
+                      <h2 className="text-base font-bold text-[#0B1F3A] mt-1">{item.title}</h2>
                       <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{item.caption}</p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-[#E8DFCE]/70 flex items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => setLightboxIdx(idx)}
-                        className="text-xs font-semibold text-slate-600 hover:text-[#102A43] cursor-pointer"
+                        className="text-xs font-semibold text-slate-600 hover:text-[#0B1F3A] cursor-pointer"
                       >
                         Inspect Photo
                       </button>
@@ -202,7 +202,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onBookCategory(item.recommendedCategory)}
-                          className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                          className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                         >
                           Book {item.recommendedCategory}
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -223,11 +223,11 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 bg-[#102A43]/95 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#0B1F3A]/95 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-8"
         >
           <div className="flex items-center justify-between gap-4 text-white max-w-6xl w-full mx-auto">
             <div className="min-w-0">
-              <p className="text-xs text-[#F59E0B] font-semibold">
+              <p className="text-xs text-[#F3BA42] font-semibold">
                 {activeLightboxItem.category} · {activeLightboxItem.routeOrContext}
               </p>
               <h2 className="text-base sm:text-lg font-bold truncate">
@@ -280,7 +280,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           </div>
 
           <div className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white border-t border-white/15 pt-4">
-            <p className="text-xs sm:text-sm text-slate-200 max-w-2xl">
+            <p className="text-xs sm:text-sm text-amber-50/90 max-w-2xl">
               {activeLightboxItem.caption}
             </p>
             <div className="flex items-center gap-3 shrink-0">
@@ -313,7 +313,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                   setLightboxIdx(null);
                   onBookCategory(rec);
                 }}
-                className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer"
+                className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs font-bold rounded-lg whitespace-nowrap cursor-pointer"
               >
                 {activeLightboxItem.recommendedCategory
                   ? `Reserve ${activeLightboxItem.recommendedCategory}`

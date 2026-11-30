@@ -81,16 +81,16 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
   };
 
   return (
-    <section className="py-12 bg-[#F5F7FA] min-h-[82vh]">
+    <section className="py-12 bg-[#FBF8F1] min-h-[82vh]">
       <div className="max-w-xl mx-auto px-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-xs space-y-5">
-          <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
-            <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+        <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-6 sm:p-7 shadow-xs space-y-5">
+          <div className="flex items-start gap-3 border-b border-[#E8DFCE]/70 pb-4">
+            <div className="w-10 h-10 rounded-lg bg-[#FDF6E3] border border-[#E8DFCE] text-[#9A6506] flex items-center justify-center shrink-0">
               <MessageSquareHeart className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-[#102A43]">Share Your Trip Feedback</h1>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h1 className="text-lg font-bold text-[#0B1F3A]">Share Your Trip Feedback</h1>
+              <p className="text-xs text-slate-600 mt-0.5">
                 Verified passenger reviews publish directly to the Vizag Jagan Travels website.
               </p>
             </div>
@@ -113,21 +113,21 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                   </p>
                 </div>
               </div>
-              <div className="p-4 bg-[#F5F7FA] border border-slate-200 rounded-xl space-y-2">
-                <div className="flex items-center gap-1 text-[#F59E0B]">
+              <div className="p-4 bg-[#FBF8F1] border border-[#E8DFCE] rounded-xl space-y-2">
+                <div className="flex items-center gap-1 text-[#E0A326]">
                   {Array.from({ length: submittedReview.rating }).map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
                 <p className="text-sm text-slate-700">“{submittedReview.comment}”</p>
-                <p className="text-xs font-semibold text-[#102A43]">
+                <p className="text-xs font-semibold text-[#0B1F3A]">
                   {submittedReview.customerName} · {submittedReview.roleOrCity}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onViewWebsiteReviews}
-                className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg cursor-pointer transition-colors"
               >
                 View Live Reviews on Website →
               </button>
@@ -150,22 +150,22 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
               <button
                 type="button"
                 onClick={onViewWebsiteReviews}
-                className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg cursor-pointer transition-colors"
               >
                 Return to Website
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="p-3.5 bg-[#F5F7FA] border border-slate-200 rounded-lg text-xs text-slate-700 space-y-1">
-                <p className="font-mono font-bold text-[#102A43]">
+              <div className="p-3.5 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg text-xs text-slate-700 space-y-1">
+                <p className="font-mono font-bold text-[#9A6506]">
                   Trip #{checkData.bookingCode} · {checkData.journeyDate}
                 </p>
-                <p className="font-semibold text-[#102A43]">
+                <p className="font-semibold text-[#0B1F3A]">
                   {checkData.vehicleName} ({checkData.tripType})
                 </p>
                 <p className="flex items-start gap-1.5 text-slate-600">
-                  <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#9A6506] shrink-0 mt-0.5" />
                   <span>{checkData.routeSummary}</span>
                 </p>
               </div>
@@ -183,14 +183,14 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                       aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
                       className={`p-2 rounded-lg border cursor-pointer transition-colors ${
                         rating >= star
-                          ? 'bg-amber-50 border-amber-300 text-[#F59E0B]'
-                          : 'bg-white border-slate-200 text-slate-300 hover:text-slate-400'
+                          ? 'bg-[#FDF6E3] border-[#C88A14] text-[#E0A326]'
+                          : 'bg-white border-[#E8DFCE] text-slate-300 hover:text-[#C88A14]'
                       }`}
                     >
                       <Star className="w-5 h-5 fill-current" />
                     </button>
                   ))}
-                  <span className="ml-2 text-xs font-semibold text-[#102A43]">{rating} / 5</span>
+                  <span className="ml-2 text-xs font-semibold text-[#0B1F3A] tabular-nums">{rating} / 5</span>
                 </div>
               </div>
 
@@ -205,7 +205,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder={checkData.customerFirstName || 'Your name'}
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                    className="w-full px-3.5 py-2 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
                 <div>
@@ -218,7 +218,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                     value={roleOrCity}
                     onChange={(e) => setRoleOrCity(e.target.value)}
                     placeholder="e.g. Family Traveller · Vizag"
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                    className="w-full px-3.5 py-2 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share how our vehicle condition, chauffeur punctuality, and journey experience were..."
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                 />
               </div>
 
@@ -248,7 +248,7 @@ export const FeedbackPage: React.FC<FeedbackPageProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
+                className="w-full py-2.5 px-4 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60 transition-colors"
               >
                 {submitting ? 'Publishing Review...' : 'Submit & Publish Review to Website'}
               </button>

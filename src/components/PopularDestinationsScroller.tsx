@@ -64,12 +64,12 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-      className="py-12 bg-white border-b border-slate-100"
+      className="py-12 bg-white border-b border-[#E8DFCE]/70"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] tracking-tight">
               Our Popular Destinations
             </h2>
             <p className="text-sm text-slate-600 mt-1">
@@ -83,7 +83,7 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
               onClick={() => scrollByAmount('left')}
               disabled={!canScrollLeft}
               aria-label="Scroll destinations left"
-              className="h-10 w-10 rounded-full border border-slate-200 bg-white hover:bg-[#F5F7FA] text-[#102A43] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+              className="h-10 w-10 rounded-full border border-[#E8DFCE] bg-white hover:bg-[#FBF8F1] hover:border-[#C88A14]/60 text-[#0B1F3A] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -92,14 +92,14 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
               onClick={() => scrollByAmount('right')}
               disabled={!canScrollRight}
               aria-label="Scroll destinations right"
-              className="h-10 w-10 rounded-full border border-slate-200 bg-white hover:bg-[#F5F7FA] text-[#102A43] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+              className="h-10 w-10 rounded-full border border-[#E8DFCE] bg-white hover:bg-[#FBF8F1] hover:border-[#C88A14]/60 text-[#0B1F3A] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
             <button
               type="button"
               onClick={onExploreAll}
-              className="ml-1 text-sm font-semibold text-[#2563EB] hover:underline whitespace-nowrap cursor-pointer"
+              className="ml-1 text-sm font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline whitespace-nowrap cursor-pointer"
             >
               View All →
             </button>
@@ -131,13 +131,13 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
                   setActiveDest(dest);
                   onSelectDestination(dest);
                 }}
-                className="group shrink-0 w-[136px] sm:w-[152px] snap-start flex flex-col items-center text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-xl py-1"
+                className="group shrink-0 w-[136px] sm:w-[152px] snap-start flex flex-col items-center text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C88A14] rounded-xl py-1"
               >
                 <div
                   className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 transition-all duration-200 shadow-xs ${
                     isSelected
-                      ? 'border-[#2563EB] ring-4 ring-[#2563EB]/20'
-                      : 'border-slate-200 group-hover:border-[#2563EB]'
+                      ? 'border-[#C88A14] ring-4 ring-[#C88A14]/25'
+                      : 'border-[#E8DFCE] group-hover:border-[#C88A14]'
                   }`}
                 >
                   {!imgFailed && dest.imageUrl ? (
@@ -154,15 +154,15 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
                       className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F5F7FA] to-slate-200 text-[#102A43]">
-                      <MapPin className="w-7 h-7 text-[#2563EB]" />
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#FBF8F1] to-[#F4EAD2] text-[#0B1F3A]">
+                      <MapPin className="w-7 h-7 text-[#9A6506]" />
                     </div>
                   )}
                 </div>
 
                 <h3
                   className={`text-sm font-bold leading-snug mt-3 line-clamp-2 transition-colors ${
-                    isSelected ? 'text-[#2563EB]' : 'text-[#102A43] group-hover:text-[#2563EB]'
+                    isSelected ? 'text-[#9A6506]' : 'text-[#0B1F3A] group-hover:text-[#9A6506]'
                   }`}
                 >
                   {dest.name}
@@ -176,14 +176,14 @@ export const PopularDestinationsScroller: React.FC<PopularDestinationsScrollerPr
         </div>
 
         {activeDest && (
-          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="mt-4 pt-3 border-t border-[#E8DFCE] flex flex-wrap items-center justify-between gap-3 text-xs">
             <p className="text-slate-600">
-              Drop Location updated to <strong className="text-[#102A43]">{activeDest.name}</strong> ({activeDest.distanceKm} km · {activeDest.durationText})
+              Drop Location updated to <strong className="text-[#0B1F3A]">{activeDest.name}</strong> ({activeDest.distanceKm} km · {activeDest.durationText})
             </p>
             <button
               type="button"
               onClick={() => onBookDestination(activeDest)}
-              className="font-semibold text-[#2563EB] hover:underline cursor-pointer whitespace-nowrap"
+              className="font-semibold text-[#9A6506] hover:text-[#0B1F3A] hover:underline cursor-pointer whitespace-nowrap"
             >
               Book directly to {activeDest.name} →
             </button>

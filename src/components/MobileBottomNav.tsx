@@ -72,7 +72,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(16,42,67,0.08)] pb-[env(safe-area-inset-bottom)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DFCE] shadow-[0_-4px_20px_rgba(11,31,58,0.08)] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 h-16 max-w-lg mx-auto">
         {items.map((item) => {
@@ -83,20 +83,20 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 type="button"
                 onClick={() => onNavigate(item.target)}
                 aria-current={item.active ? 'page' : undefined}
-                className="relative flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+                className="relative flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C88A14]"
               >
                 <span
                   className={`w-11 h-8 rounded-xl flex items-center justify-center transition-all duration-150 ${
                     item.active
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'bg-[#102A43] text-white hover:bg-[#1a3c5e]'
+                      ? 'bg-[#E0A326] text-[#0B1F3A] shadow-sm'
+                      : 'bg-[#0B1F3A] text-[#F3BA42] hover:bg-[#143159]'
                   }`}
                 >
                   {item.icon}
                 </span>
                 <span
                   className={`text-[11px] font-bold leading-none ${
-                    item.active ? 'text-[#2563EB]' : 'text-[#102A43]'
+                    item.active ? 'text-[#9A6506]' : 'text-[#0B1F3A]'
                   }`}
                 >
                   {item.label}
@@ -111,12 +111,12 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               type="button"
               onClick={() => onNavigate(item.target)}
               aria-current={item.active ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
-                item.active ? 'text-[#2563EB]' : 'text-slate-500 hover:text-[#102A43]'
+              className={`relative flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C88A14] ${
+                item.active ? 'text-[#9A6506]' : 'text-slate-500 hover:text-[#0B1F3A]'
               }`}
             >
               {item.active && (
-                <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#2563EB]" aria-hidden="true" />
+                <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#C88A14]" aria-hidden="true" />
               )}
               {item.icon}
               <span className={`text-[11px] leading-none ${item.active ? 'font-bold' : 'font-medium'}`}>

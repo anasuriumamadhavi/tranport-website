@@ -250,9 +250,9 @@ const PlaceAutocompleteField: React.FC<
       <div className="relative flex items-center">
         <span className="absolute left-3 text-slate-400 pointer-events-none">
           {iconType === 'pickup' ? (
-            <MapPin className="w-4 h-4 text-[#2563EB]" />
+            <MapPin className="w-4 h-4 text-[#0B1F3A]" />
           ) : (
-            <Navigation className="w-4 h-4 text-[#F59E0B]" />
+            <Navigation className="w-4 h-4 text-[#C88A14]" />
           )}
         </span>
         <input
@@ -269,12 +269,12 @@ const PlaceAutocompleteField: React.FC<
           }}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-[#102A43] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB] transition-colors"
+          className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E8DFCE] rounded-lg text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C88A14]/30 focus:border-[#C88A14] transition-colors"
         />
       </div>
 
       {open && (suggestions.length > 0 || showFallbackHubs) && (
-        <ul className="absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-60 overflow-y-auto divide-y divide-slate-100">
+        <ul className="absolute z-40 left-0 right-0 mt-1 bg-white border border-[#E8DFCE] rounded-lg shadow-lg max-h-60 overflow-y-auto divide-y divide-[#E8DFCE]/60">
           {suggestions.length > 0
             ? suggestions.map((s, idx) => (
                 <li key={s.placePrediction?.placeId || idx}>
@@ -284,9 +284,9 @@ const PlaceAutocompleteField: React.FC<
                       e.preventDefault();
                       void handleSelectPrediction(s);
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-sm text-[#102A43] hover:bg-[#F5F7FA] flex items-start gap-2.5 transition-colors"
+                    className="w-full text-left px-3.5 py-2.5 text-sm text-[#0B1F3A] hover:bg-[#FBF8F1] flex items-start gap-2.5 transition-colors"
                   >
-                    <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#9A6506] shrink-0 mt-0.5" />
                     <span className="line-clamp-2">{s.placePrediction?.text.text}</span>
                   </button>
                 </li>
@@ -301,9 +301,9 @@ const PlaceAutocompleteField: React.FC<
                       setOpen(false);
                       setFocused(false);
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-sm text-[#102A43] hover:bg-[#F5F7FA] flex items-start gap-2.5 transition-colors"
+                    className="w-full text-left px-3.5 py-2.5 text-sm text-[#0B1F3A] hover:bg-[#FBF8F1] flex items-start gap-2.5 transition-colors"
                   >
-                    <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#C88A14] shrink-0 mt-0.5" />
                     <span className="line-clamp-1">{hub.address}</span>
                   </button>
                 </li>
@@ -553,9 +553,9 @@ const RouteOverlay: React.FC<RouteOverlayProps> = ({
         const newPolylines = primaryRoute.createPolylines();
         newPolylines.forEach((polyline) => {
           polyline.setOptions({
-            strokeColor: '#2563EB',
+            strokeColor: '#C88A14',
             strokeWeight: 5,
-            strokeOpacity: 0.9,
+            strokeOpacity: 0.92,
           });
           polyline.setMap(map);
         });
@@ -589,9 +589,9 @@ const RouteOverlay: React.FC<RouteOverlayProps> = ({
         <SmartMarker
           position={{ lat: origin.lat, lng: origin.lng }}
           title="Pickup"
-          background="#2563EB"
-          borderColor="#102A43"
-          glyphColor="#FFFFFF"
+          background="#0B1F3A"
+          borderColor="#E0A326"
+          glyphColor="#F3BA42"
           markerSupport={markerSupport}
         />
       )}
@@ -599,9 +599,9 @@ const RouteOverlay: React.FC<RouteOverlayProps> = ({
         <SmartMarker
           position={{ lat: destination.lat, lng: destination.lng }}
           title="Destination"
-          background="#F59E0B"
-          borderColor="#102A43"
-          glyphColor="#102A43"
+          background="#E0A326"
+          borderColor="#0B1F3A"
+          glyphColor="#0B1F3A"
           markerSupport={markerSupport}
         />
       )}
@@ -622,9 +622,9 @@ export const RoutePreviewMap: React.FC<{
 
   if (!apiKey) {
     return (
-      <div className="w-full h-56 rounded-xl border border-slate-200 bg-[#F5F7FA] flex flex-col items-center justify-center p-6 text-center">
-        <MapPin className="w-6 h-6 text-[#2563EB] mb-2" />
-        <p className="text-sm font-semibold text-[#102A43]">Route Map Preview</p>
+      <div className="w-full h-56 rounded-xl border border-[#E8DFCE] bg-[#FBF8F1] flex flex-col items-center justify-center p-6 text-center">
+        <MapPin className="w-6 h-6 text-[#9A6506] mb-2" />
+        <p className="text-sm font-semibold text-[#0B1F3A]">Route Map Preview</p>
         <p className="text-xs text-slate-500 mt-1">
           {origin.address || 'Pickup'} to {destination.address || 'Drop'}
         </p>
@@ -633,7 +633,7 @@ export const RoutePreviewMap: React.FC<{
   }
 
   return (
-    <div className="w-full h-60 rounded-xl overflow-hidden border border-slate-200">
+    <div className="w-full h-60 rounded-xl overflow-hidden border border-[#E8DFCE]">
       <GoogleMap
         mapId={mapId}
         defaultCenter={defaultCenter}
@@ -671,9 +671,9 @@ const DepotMarkerLayer: React.FC<{ lat: number; lng: number; companyName: string
     <SmartMarker
       position={{ lat, lng }}
       title={`${companyName} Central Hub`}
-      background="#102A43"
-      borderColor="#F59E0B"
-      glyphColor="#FFFFFF"
+      background="#0B1F3A"
+      borderColor="#E0A326"
+      glyphColor="#F3BA42"
       markerSupport={markerSupport}
     />
   );
@@ -695,16 +695,16 @@ export const DepotLocationMap: React.FC<{
 
   if (!apiKey) {
     return (
-      <div className="w-full h-72 rounded-xl border border-slate-200 bg-[#F5F7FA] flex flex-col items-center justify-center p-6 text-center">
-        <MapPin className="w-7 h-7 text-[#2563EB] mb-2" />
-        <p className="text-sm font-semibold text-[#102A43]">{companyName} Central Hub</p>
+      <div className="w-full h-72 rounded-xl border border-[#E8DFCE] bg-[#FBF8F1] flex flex-col items-center justify-center p-6 text-center">
+        <MapPin className="w-7 h-7 text-[#9A6506] mb-2" />
+        <p className="text-sm font-semibold text-[#0B1F3A]">{companyName} Central Hub</p>
         <p className="text-xs text-slate-600 mt-1">{address}</p>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-72 rounded-xl overflow-hidden border border-slate-200">
+    <div className="w-full h-72 rounded-xl overflow-hidden border border-[#E8DFCE]">
       <GoogleMap
         mapId={mapId}
         defaultCenter={depotPos}

@@ -65,7 +65,7 @@ export const SocialMediaSymbols: React.FC<SocialMediaSymbolsProps> = ({
       hoverClass:
         variant === 'dark'
           ? 'hover:bg-slate-700 hover:border-slate-500 hover:text-white'
-          : 'hover:bg-slate-100 hover:border-slate-400 hover:text-[#102A43]',
+          : 'hover:bg-[#FBF8F1] hover:border-[#C88A14] hover:text-[#0B1F3A]',
       icon: (
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -89,13 +89,13 @@ export const SocialMediaSymbols: React.FC<SocialMediaSymbolsProps> = ({
 
   const baseButtonClass =
     variant === 'dark'
-      ? 'bg-white/10 border-white/15 text-slate-200'
-      : 'bg-white border-slate-200 text-[#102A43] shadow-xs';
+      ? 'bg-white/10 border-[#C88A14]/30 text-amber-50'
+      : 'bg-white border-[#E8DFCE] text-[#0B1F3A] shadow-xs';
 
   return (
     <div className="space-y-2">
       {showTitle && (
-        <p className={`text-xs font-semibold ${variant === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>
+        <p className={`text-xs font-semibold ${variant === 'dark' ? 'text-amber-100/80' : 'text-slate-600'}`}>
           Follow & Connect With Us
         </p>
       )}

@@ -173,7 +173,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative bg-[#102A43] overflow-hidden min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-end select-none sm:select-auto"
+      className="relative bg-[#0B1F3A] overflow-hidden min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-end select-none sm:select-auto"
     >
       {/* Full-View Sliding Banner Photography Layer */}
       <div className="absolute inset-0">
@@ -209,13 +209,13 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="w-full h-full bg-gradient-to-br from-[#102A43] via-[#1b3d61] to-[#0b1f33]"
+              className="w-full h-full bg-gradient-to-br from-[#0B1F3A] via-[#143159] to-[#071529]"
             />
           )}
         </AnimatePresence>
         {/* Measured scrims keeping upper & right vehicle imagery clear while guaranteeing text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/30 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102A43]/75 via-[#102A43]/25 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/95 via-[#0B1F3A]/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/80 via-[#0B1F3A]/25 to-transparent pointer-events-none" />
       </div>
 
       {/* Main Hero Text & Slide Controls */}
@@ -230,7 +230,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p className="text-xs font-semibold tracking-wide text-[#F59E0B] mb-2.5">
+                <p className="text-xs font-semibold tracking-wide text-[#F3BA42] mb-2.5">
                   {activeSlide.eyebrow}
                 </p>
                 <h1
@@ -247,7 +247,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate(activeSlide.ctaTarget!)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#102A43] bg-[#F59E0B] hover:bg-amber-400 rounded-lg transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#0B1F3A] bg-[#E0A326] hover:bg-[#eab338] rounded-lg shadow-md transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                     >
                       <span>{activeSlide.ctaLabel}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -269,7 +269,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                   type="button"
                   onClick={() => setIsPaused((p) => !p)}
                   aria-label={isPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
-                  className="h-10 w-10 rounded-lg bg-[#102A43]/60 hover:bg-[#102A43]/85 backdrop-blur-sm border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                  className="h-10 w-10 rounded-lg bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/90 backdrop-blur-sm border border-[#E0A326]/35 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 >
                   {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                 </button>
@@ -277,7 +277,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous banner slide"
-                  className="h-10 w-10 rounded-lg bg-[#102A43]/60 hover:bg-[#102A43]/85 backdrop-blur-sm border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                  className="h-10 w-10 rounded-lg bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/90 backdrop-blur-sm border border-[#E0A326]/35 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -285,7 +285,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next banner slide"
-                  className="h-10 w-10 rounded-lg bg-[#102A43]/60 hover:bg-[#102A43]/85 backdrop-blur-sm border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                  className="h-10 w-10 rounded-lg bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/90 backdrop-blur-sm border border-[#E0A326]/35 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -303,7 +303,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                       aria-selected={isActive}
                       aria-label={`Slide ${idx + 1}: ${sl.headline}`}
                       onClick={() => goToSlide(idx)}
-                      className="group py-2 px-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F59E0B] rounded"
+                      className="group py-2 px-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E0A326] rounded"
                     >
                       <span
                         className={`block h-1.5 rounded-full overflow-hidden transition-all duration-200 ${
@@ -320,7 +320,7 @@ export const HeroBannerSlider: React.FC<HeroBannerSliderProps> = ({
                               ease: 'linear',
                             }}
                             style={{ transformOrigin: 'left' }}
-                            className="block w-full h-full bg-[#F59E0B]"
+                            className="block w-full h-full bg-[#E0A326]"
                           />
                         )}
                       </span>

@@ -48,11 +48,11 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
   return (
     <div className="relative pointer-events-auto">
       {open && (
-        <div className="absolute bottom-14 right-0 z-50 mb-1 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden">
-          <div className="bg-[#102A43] text-white px-4 py-3.5 flex items-center justify-between">
+        <div className="absolute bottom-14 right-0 z-50 mb-1 w-80 sm:w-96 bg-white border border-[#E8DFCE] rounded-xl shadow-2xl overflow-hidden">
+          <div className="bg-[#0B1F3A] border-b border-[#C88A14]/40 text-white px-4 py-3.5 flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold">WhatsApp Travel Desk</p>
-              <p className="text-xs text-slate-300">Instant fleet quotes & dispatch help</p>
+              <p className="text-sm font-bold text-[#F3BA42]">WhatsApp Travel Desk</p>
+              <p className="text-xs text-amber-100/80">Instant fleet quotes & dispatch help</p>
             </div>
             <button
               type="button"
@@ -70,7 +70,7 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
               <select
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg text-[#102A43]"
+                className="w-full px-3 py-2 text-xs border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
               >
                 <option value="Vehicle Availability">Ask Vehicle Availability</option>
                 <option value="Custom Quotation">Request Custom Quotation</option>
@@ -85,7 +85,7 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
                 placeholder="Your Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="px-3 py-2 text-xs border border-slate-200 rounded-lg text-[#102A43]"
+                className="px-3 py-2 text-xs border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
               />
               <input
                 type="tel"
@@ -93,7 +93,7 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
                 placeholder="Mobile Number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="px-3 py-2 text-xs border border-slate-200 rounded-lg text-[#102A43]"
+                className="px-3 py-2 text-xs border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
               />
             </div>
             <textarea
@@ -101,7 +101,7 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
               placeholder="Pickup city, travel date, passenger count..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg text-[#102A43]"
+              className="w-full px-3 py-2 text-xs border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
             />
 
             {submitted && (
@@ -113,7 +113,7 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="submit"
-                className="flex-1 py-2 px-3 bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] text-xs font-semibold rounded-lg cursor-pointer"
+                className="flex-1 py-2 px-3 bg-[#FBF8F1] hover:bg-[#F4EAD2] border border-[#E8DFCE] text-[#0B1F3A] text-xs font-semibold rounded-lg cursor-pointer"
               >
                 Save Enquiry
               </button>

@@ -39,9 +39,9 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="group bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md rounded-xl overflow-hidden flex flex-col transition-shadow duration-200"
+      className="group bg-white border border-[#E8DFCE] hover:border-[#C88A14]/65 hover:shadow-md rounded-xl overflow-hidden flex flex-col transition-shadow duration-200"
     >
-      <div className="aspect-[4/3] bg-[#F5F7FA] relative overflow-hidden">
+      <div className="aspect-[4/3] bg-[#FBF8F1] relative overflow-hidden">
         {primaryImage && !imgError ? (
           <img
             src={primaryImage}
@@ -51,8 +51,8 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
             className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F5F7FA] to-slate-200 text-[#102A43] p-4 text-center">
-            <Car className="w-10 h-10 text-[#2563EB] mb-2" />
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FBF8F1] to-[#F4EAD2] text-[#0B1F3A] p-4 text-center">
+            <Car className="w-10 h-10 text-[#9A6506] mb-2" />
             <span className="text-sm font-semibold">{vehicle.name}</span>
           </div>
         )}
@@ -60,15 +60,15 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#2563EB]">
+          <p className="text-xs font-semibold text-[#9A6506]">
             {vehicle.category}
-            <span className="mx-1.5 text-slate-300" aria-hidden="true">·</span>
+            <span className="mx-1.5 text-[#E8DFCE]" aria-hidden="true">·</span>
             <span className={vehicle.status === 'Available' ? 'text-emerald-700' : 'text-amber-700'}>
               {vehicle.status}
             </span>
           </p>
 
-          <h3 className="text-lg font-bold text-[#102A43] mt-1 leading-snug">
+          <h3 className="text-lg font-bold text-[#0B1F3A] mt-1 leading-snug">
             {vehicle.name}
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">{vehicle.model}</p>
@@ -84,24 +84,24 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           </p>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#E8DFCE]/70 flex items-center justify-between gap-3">
           <div>
             <p className="text-xs text-slate-500">Starting from</p>
-            <p className="text-base font-bold text-[#102A43] tabular-nums">{startingPriceLabel}</p>
+            <p className="text-base font-bold text-[#0B1F3A] tabular-nums">{startingPriceLabel}</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onViewDetails(vehicle)}
-              className="px-3 py-2 text-xs font-semibold text-[#102A43] bg-[#F5F7FA] hover:bg-slate-200 active:scale-[0.98] rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold text-[#0B1F3A] bg-[#FBF8F1] hover:bg-[#F4EAD2] border border-[#E8DFCE] active:scale-[0.98] rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer"
             >
               View Details
             </button>
             <button
               type="button"
               onClick={() => onBookNow(vehicle)}
-              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1d4ed8] active:scale-[0.98] rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-bold text-[#0B1F3A] bg-[#E0A326] hover:bg-[#D19318] active:scale-[0.98] rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer"
             >
               Book Now
             </button>

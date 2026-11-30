@@ -296,14 +296,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
   if (!user && bookings.length === 0) {
     return (
-      <section className="py-10 sm:py-14 bg-[#F5F7FA] min-h-[80vh]">
+      <section className="py-10 sm:py-14 bg-[#FBF8F1] min-h-[80vh]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
           <TrackMyBooking token={token} settings={settings} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
+            <div className="bg-white border border-[#E8DFCE] rounded-xl p-7 flex flex-col justify-between">
             <div>
-              <h1 className="text-xl font-bold text-[#102A43]">Customer Trip Dashboard</h1>
+              <h1 className="text-xl font-bold text-[#0B1F3A]">Customer Trip Dashboard</h1>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                 Sign in to access all your upcoming trips, past booking history, Razorpay payment receipts, profile settings, and PDF invoices.
               </p>
@@ -312,14 +312,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               <button
                 type="button"
                 onClick={onGoToLogin}
-                className="px-5 py-2.5 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                className="px-5 py-2.5 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 text-white text-sm font-semibold rounded-lg cursor-pointer"
               >
                 Sign In / Create Account
               </button>
               <button
                 type="button"
                 onClick={onBookNewTrip}
-                className="px-5 py-2.5 bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] text-sm font-semibold rounded-lg cursor-pointer"
+                className="px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg cursor-pointer"
               >
                 New Booking
               </button>
@@ -328,13 +328,13 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
           <form
             onSubmit={handleLookup}
-            className="bg-white border border-slate-200 rounded-xl p-7 space-y-4"
+            className="bg-white border border-[#E8DFCE] rounded-xl p-7 space-y-4"
           >
             <div>
-              <h2 className="text-lg font-bold text-[#102A43]">Track Guest Booking</h2>
+              <h2 className="text-lg font-bold text-[#0B1F3A]">Track Guest Booking</h2>
               <p className="text-xs text-slate-500 mt-1">
-                Try sample booking <span className="font-mono text-[#102A43]">VF-2026-1042</span> with{' '}
-                <span className="font-mono text-[#102A43]">karthik.s@example.com</span>
+                Try sample booking <span className="font-mono text-[#0B1F3A]">VF-2026-1042</span> with{' '}
+                <span className="font-mono text-[#0B1F3A]">karthik.s@example.com</span>
               </p>
             </div>
             <div>
@@ -345,7 +345,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                 value={lookupCode}
                 onChange={(e) => setLookupCode(e.target.value)}
                 placeholder="e.g. VF-2026-1042"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
               />
             </div>
             <div>
@@ -356,13 +356,13 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                 value={lookupContact}
                 onChange={(e) => setLookupContact(e.target.value)}
                 placeholder="karthik.s@example.com"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:border-[#C88A14]"
               />
             </div>
             {lookupError && <p className="text-xs text-red-700">{lookupError}</p>}
             <button
               type="submit"
-              className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 px-4 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               Find Booking & Invoice
@@ -395,7 +395,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
           <button
             type="button"
             onClick={onBookNewTrip}
-            className="mt-3 px-4 py-2 bg-[#2563EB] text-white text-xs font-semibold rounded-lg cursor-pointer"
+            className="mt-3 px-4 py-2 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs font-bold rounded-lg cursor-pointer"
           >
             Book a Car or Bus
           </button>
@@ -403,18 +403,18 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
       );
     }
     return (
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-[#E8DFCE]/70">
         {list.map((b) => (
           <div key={b.id} className="py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-xs font-medium text-[#2563EB] font-mono">
+              <p className="text-xs font-medium text-[#9A6506] font-mono">
                 {b.bookingCode}
                 <span className="mx-2 text-slate-300 font-sans">·</span>
-                <span className="font-sans text-[#102A43]">{b.bookingStatus}</span>
+                <span className="font-sans text-[#0B1F3A] font-semibold">{b.bookingStatus}</span>
                 <span className="mx-2 text-slate-300 font-sans">·</span>
                 <span className="font-sans text-slate-600">{b.paymentStatus}</span>
               </p>
-              <h3 className="text-base font-bold text-[#102A43]">{b.vehicleName}</h3>
+              <h3 className="text-base font-bold text-[#0B1F3A]">{b.vehicleName}</h3>
               <p className="text-xs text-slate-600">
                 {b.pickupLocation} → {b.dropLocation}
               </p>
@@ -427,7 +427,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <div className="text-right mr-2">
                 <p className="text-xs text-slate-500">Total / Paid</p>
-                <p className="text-sm font-bold text-[#102A43] tabular-nums">
+                <p className="text-sm font-bold text-[#0B1F3A] tabular-nums">
                   {formatINR(b.totalFare)} / <span className="text-emerald-700">{formatINR(b.paidAmount)}</span>
                 </p>
               </div>
@@ -437,7 +437,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                   setTrackBookingCode(b.bookingCode);
                   setActiveTab('track');
                 }}
-                className="px-3 py-2 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-[#2563EB] rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold bg-[#FDF6E3] hover:bg-[#F4EAD2] border border-[#C88A14]/40 text-[#9A6506] rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Navigation className="w-3.5 h-3.5" />
                 Track Live
@@ -445,14 +445,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedBooking(b)}
-                className="px-3 py-2 text-xs font-semibold bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] rounded-lg cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold bg-[#FBF8F1] hover:bg-[#F4EAD2] border border-[#E8DFCE] text-[#0B1F3A] rounded-lg cursor-pointer"
               >
                 Details
               </button>
               <button
                 type="button"
                 onClick={() => downloadBookingInvoicePdf(b, settings)}
-                className="px-3 py-2 text-xs font-semibold bg-[#102A43] hover:bg-[#1a3c5e] text-white rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold bg-[#0B1F3A] hover:bg-[#143159] text-white rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Invoice
@@ -472,11 +472,11 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
   };
 
   return (
-    <section className="py-10 bg-[#F5F7FA] min-h-[82vh]">
+    <section className="py-10 bg-[#FBF8F1] min-h-[82vh]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white border border-[#E8DFCE] border-l-4 border-l-[#C88A14] rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-[#102A43]">
+            <h1 className="text-2xl font-bold text-[#0B1F3A]">
               {user ? `Welcome, ${user.name}` : 'Booking Details & Support'}
             </h1>
             <p className="text-xs text-slate-500 mt-1">
@@ -486,22 +486,22 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
           <button
             type="button"
             onClick={onBookNewTrip}
-            className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg cursor-pointer"
+            className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg cursor-pointer"
           >
             Book Another Trip
           </button>
         </div>
 
         {statusMessage && (
-          <div className="bg-blue-50 border border-blue-200 text-[#102A43] px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+          <div className="bg-[#FDF6E3] border border-[#C88A14]/40 text-[#0B1F3A] px-4 py-3 rounded-xl text-sm flex items-center justify-between">
             <span>{statusMessage}</span>
-            <button type="button" onClick={() => setStatusMessage(null)} className="text-xs font-semibold underline cursor-pointer">
+            <button type="button" onClick={() => setStatusMessage(null)} className="text-xs font-semibold text-[#9A6506] underline cursor-pointer">
               Dismiss
             </button>
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 border border-slate-200 rounded-xl">
+        <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 border border-[#E8DFCE] rounded-xl">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -509,8 +509,8 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               onClick={() => setActiveTab(t.id)}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === t.id
-                  ? 'bg-[#102A43] text-white'
-                  : 'text-slate-600 hover:bg-[#F5F7FA] hover:text-[#102A43]'
+                  ? 'bg-[#0B1F3A] text-[#F3BA42]'
+                  : 'text-slate-600 hover:bg-[#FBF8F1] hover:text-[#0B1F3A]'
               }`}
             >
               {t.icon}
@@ -519,7 +519,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
           ))}
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-[#E8DFCE] rounded-xl p-6">
           {activeTab === 'upcoming' && renderBookingRows(upcomingBookings)}
           {activeTab === 'track' && (
             <TrackMyBooking
@@ -534,13 +534,13 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
           {activeTab === 'payments' && (
             <div>
-              <h2 className="text-base font-bold text-[#102A43] mb-4">Razorpay Payment History</h2>
+              <h2 className="text-base font-bold text-[#0B1F3A] mb-4">Razorpay Payment History</h2>
               {payments.length === 0 ? (
                 <p className="text-sm text-slate-500 py-6">No online transactions recorded on your account yet.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-slate-200 text-xs text-slate-500">
+                    <thead className="border-b border-[#E8DFCE] text-xs text-slate-500">
                       <tr>
                         <th className="py-2.5 pr-4">Date</th>
                         <th className="py-2.5 pr-4">Booking ID</th>
@@ -550,11 +550,11 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                         <th className="py-2.5 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#E8DFCE]/60">
                       {payments.map((p) => (
                         <tr key={p.id}>
                           <td className="py-3 pr-4 text-xs text-slate-600 tabular-nums">{p.createdAt.slice(0, 10)}</td>
-                          <td className="py-3 pr-4 font-mono text-xs text-[#102A43]">{p.bookingCode}</td>
+                          <td className="py-3 pr-4 font-mono text-xs text-[#0B1F3A]">{p.bookingCode}</td>
                           <td className="py-3 pr-4 font-mono text-xs text-slate-500">{p.razorpayPaymentId || p.razorpayOrderId}</td>
                           <td className="py-3 pr-4 text-xs">{p.paymentType}</td>
                           <td className="py-3 pr-4 text-xs font-semibold text-emerald-700">{p.status}</td>
@@ -571,7 +571,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
           {activeTab === 'profile' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <form onSubmit={handleSaveProfile} className="space-y-4">
-                <h2 className="text-base font-bold text-[#102A43]">Passenger Profile</h2>
+                <h2 className="text-base font-bold text-[#0B1F3A]">Passenger Profile</h2>
                 {!user ? (
                   <p className="text-sm text-slate-500">Sign in to manage your saved profile details.</p>
                 ) : (
@@ -582,7 +582,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                         type="text"
                         value={profileName}
                         onChange={(e) => setProfileName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                       />
                     </div>
                     <div>
@@ -591,7 +591,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                         type="tel"
                         value={profilePhone}
                         onChange={(e) => setProfilePhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                       />
                     </div>
                     <div>
@@ -602,12 +602,12 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                         type="text"
                         value={profileAddress}
                         onChange={(e) => setProfileAddress(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="px-5 py-2.5 bg-[#102A43] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                      className="px-5 py-2.5 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg cursor-pointer"
                     >
                       Save Profile
                     </button>
@@ -618,10 +618,10 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               {user && (
                 <form
                   onSubmit={handleSaveSecurity}
-                  className="space-y-4 pt-6 lg:pt-0 lg:border-l lg:border-slate-100 lg:pl-8"
+                  className="space-y-4 pt-6 lg:pt-0 lg:border-l lg:border-[#E8DFCE]/70 lg:pl-8"
                 >
                   <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-[#102A43]">Password & Recovery PIN</h2>
+                    <h2 className="text-base font-bold text-[#0B1F3A]">Password & Recovery PIN</h2>
                     <span
                       className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
                         user.hasRecoveryPin
@@ -645,11 +645,11 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                       value={newRecoveryPin}
                       onChange={(e) => setNewRecoveryPin(e.target.value)}
                       placeholder="e.g. 4829"
-                      className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                     />
                   </div>
-                  <div className="pt-2 border-t border-slate-100 space-y-3">
-                    <p className="text-xs font-semibold text-[#102A43]">Change Account Password (Optional)</p>
+                  <div className="pt-2 border-t border-[#E8DFCE]/70 space-y-3">
+                    <p className="text-xs font-semibold text-[#0B1F3A]">Change Account Password (Optional)</p>
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">Current Password</label>
                       <input
@@ -657,7 +657,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
                         placeholder="Required when changing password"
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -669,7 +669,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="Min 6 chars"
-                          className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                         />
                       </div>
                       <div>
@@ -680,14 +680,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                           value={confirmNewPassword}
                           onChange={(e) => setConfirmNewPassword(e.target.value)}
                           placeholder="Repeat password"
-                          className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                         />
                       </div>
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                    className="px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg cursor-pointer"
                   >
                     Update Security Settings
                   </button>
@@ -698,7 +698,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
           {activeTab === 'support' && (
             <form onSubmit={handleSupportSubmit} className="max-w-lg space-y-4">
-              <h2 className="text-base font-bold text-[#102A43]">Contact Dispatch & Customer Support</h2>
+              <h2 className="text-base font-bold text-[#0B1F3A]">Contact Dispatch & Customer Support</h2>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">Related Booking ID (Optional)</label>
                 <input
@@ -706,7 +706,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                   value={supportBookingCode}
                   onChange={(e) => setSupportBookingCode(e.target.value)}
                   placeholder="VF-2026-..."
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                 />
               </div>
               <div>
@@ -717,7 +717,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                   value={supportSubject}
                   onChange={(e) => setSupportSubject(e.target.value)}
                   placeholder="Pickup timing change, invoice copy, luggage request..."
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                 />
               </div>
               <div>
@@ -727,12 +727,12 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                   required
                   value={supportMessage}
                   onChange={(e) => setSupportMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg"
                 />
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#2563EB] text-white text-sm font-semibold rounded-lg cursor-pointer"
+                className="px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-bold rounded-lg cursor-pointer"
               >
                 Send to Support Desk
               </button>
@@ -743,9 +743,9 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
       {/* Cancel Confirmation Modal */}
       {cancelTargetId && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
-            <h3 className="text-lg font-bold text-[#102A43]">Request Trip Cancellation</h3>
+        <div className="fixed inset-0 z-50 bg-[#0B1F3A]/65 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl border border-[#E8DFCE] max-w-md w-full p-6 space-y-4">
+            <h3 className="text-lg font-bold text-[#0B1F3A]">Request Trip Cancellation</h3>
             <p className="text-xs text-slate-600">
               Our dispatch team will verify the cancellation and process any eligible Razorpay refund.
             </p>
@@ -754,13 +754,13 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
               placeholder="Reason for cancellation..."
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+              className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setCancelTargetId(null)}
-                className="px-4 py-2 text-xs font-semibold bg-[#F5F7FA] text-[#102A43] rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A] rounded-lg cursor-pointer"
               >
                 Keep Booking
               </button>
@@ -781,38 +781,38 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
       {/* Booking Details Drawer Modal */}
       {selectedBooking && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl border border-slate-200 max-w-xl w-full p-6 space-y-4 max-h-[88vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 bg-[#0B1F3A]/65 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl border border-[#E8DFCE] max-w-xl w-full p-6 space-y-4 max-h-[88vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E8DFCE]/70 pb-3">
               <div>
-                <p className="text-xs font-mono text-[#2563EB]">{selectedBooking.bookingCode}</p>
-                <h3 className="text-lg font-bold text-[#102A43]">{selectedBooking.vehicleName}</h3>
+                <p className="text-xs font-mono font-semibold text-[#9A6506]">{selectedBooking.bookingCode}</p>
+                <h3 className="text-lg font-bold text-[#0B1F3A]">{selectedBooking.vehicleName}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedBooking(null)}
-                className="p-2 text-slate-500 hover:bg-[#F5F7FA] rounded-lg cursor-pointer"
+                className="p-2 text-slate-500 hover:bg-[#FBF8F1] rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs bg-[#F5F7FA] p-4 rounded-lg">
+            <div className="grid grid-cols-2 gap-3 text-xs bg-[#FBF8F1] border border-[#E8DFCE]/70 p-4 rounded-lg">
               <div>
                 <p className="text-slate-500">Journey Date & Time</p>
-                <p className="font-semibold text-[#102A43] tabular-nums">
+                <p className="font-semibold text-[#0B1F3A] tabular-nums">
                   {selectedBooking.journeyDate} · {selectedBooking.journeyTime}
                 </p>
               </div>
               <div>
                 <p className="text-slate-500">Trip Type / Distance</p>
-                <p className="font-semibold text-[#102A43] tabular-nums">
+                <p className="font-semibold text-[#0B1F3A] tabular-nums">
                   {selectedBooking.tripType} · {selectedBooking.estimatedDistanceKm} km
                 </p>
               </div>
               <div>
                 <p className="text-slate-500">Booking Status</p>
-                <p className="font-semibold text-[#102A43]">{selectedBooking.bookingStatus}</p>
+                <p className="font-semibold text-[#0B1F3A]">{selectedBooking.bookingStatus}</p>
               </div>
               <div>
                 <p className="text-slate-500">Payment Status</p>
@@ -821,26 +821,26 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
             </div>
 
             <div className="text-xs space-y-1.5 text-slate-600">
-              <p><strong className="text-[#102A43]">Pickup:</strong> {selectedBooking.pickupLocation}</p>
-              <p><strong className="text-[#102A43]">Destination:</strong> {selectedBooking.dropLocation}</p>
+              <p><strong className="text-[#0B1F3A]">Pickup:</strong> {selectedBooking.pickupLocation}</p>
+              <p><strong className="text-[#0B1F3A]">Destination:</strong> {selectedBooking.dropLocation}</p>
               {selectedBooking.driverName && (
                 <p>
-                  <strong className="text-[#102A43]">Assigned Driver:</strong> {selectedBooking.driverName} ({selectedBooking.driverPhone})
+                  <strong className="text-[#0B1F3A]">Assigned Driver:</strong> {selectedBooking.driverName} ({selectedBooking.driverPhone})
                 </p>
               )}
             </div>
 
-            <div className="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <div className="border-t border-[#E8DFCE]/70 pt-3 flex items-center justify-between">
               <div>
                 <p className="text-xs text-slate-500">Total Fare / Paid</p>
-                <p className="text-base font-bold text-[#102A43] tabular-nums">
+                <p className="text-base font-bold text-[#0B1F3A] tabular-nums">
                   {formatINR(selectedBooking.totalFare)} / {formatINR(selectedBooking.paidAmount)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => downloadBookingInvoicePdf(selectedBooking, settings)}
-                className="px-4 py-2 bg-[#102A43] text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Invoice PDF
@@ -852,20 +852,20 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
       {/* Completed Service Feedback Modal */}
       {feedbackTarget && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0B1F3A]/65 flex items-center justify-center p-4">
           <form
             onSubmit={handleFeedbackSubmit}
-            className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4"
+            className="bg-white rounded-xl border border-[#E8DFCE] max-w-md w-full p-6 space-y-4"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-mono text-[#2563EB]">{feedbackTarget.bookingCode}</p>
-                <h3 className="text-lg font-bold text-[#102A43]">Rate Your Completed Trip</h3>
+                <p className="text-xs font-mono font-semibold text-[#9A6506]">{feedbackTarget.bookingCode}</p>
+                <h3 className="text-lg font-bold text-[#0B1F3A]">Rate Your Completed Trip</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setFeedbackTarget(null)}
-                className="p-1.5 text-slate-500 hover:bg-[#F5F7FA] rounded-lg cursor-pointer"
+                className="p-1.5 text-slate-500 hover:bg-[#FBF8F1] rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -885,14 +885,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                     onClick={() => setFeedbackRating(star)}
                     className={`p-1.5 rounded-lg border cursor-pointer ${
                       feedbackRating >= star
-                        ? 'bg-amber-50 border-amber-300 text-[#F59E0B]'
-                        : 'bg-white border-slate-200 text-slate-300'
+                        ? 'bg-amber-50 border-amber-300 text-[#E0A326]'
+                        : 'bg-white border-[#E8DFCE] text-slate-300'
                     }`}
                   >
                     <Star className="w-4 h-4 fill-current" />
                   </button>
                 ))}
-                <span className="ml-2 text-xs font-semibold text-[#102A43]">{feedbackRating} / 5</span>
+                <span className="ml-2 text-xs font-semibold text-[#0B1F3A]">{feedbackRating} / 5</span>
               </div>
             </div>
 
@@ -906,7 +906,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                 value={feedbackCity}
                 onChange={(e) => setFeedbackCity(e.target.value)}
                 placeholder="e.g. Family Traveller · Visakhapatnam"
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A]"
               />
             </div>
 
@@ -922,7 +922,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                 value={feedbackComment}
                 onChange={(e) => setFeedbackComment(e.target.value)}
                 placeholder="Share your experience — published directly on our website..."
-                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A]"
               />
             </div>
 
@@ -936,14 +936,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setFeedbackTarget(null)}
-                className="px-4 py-2 text-xs font-semibold bg-[#F5F7FA] text-[#102A43] rounded-lg cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A] rounded-lg cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={feedbackSubmitting}
-                className="px-4 py-2 text-xs font-semibold bg-[#2563EB] hover:bg-[#1d4ed8] text-white rounded-lg cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 text-xs font-bold bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] rounded-lg cursor-pointer disabled:opacity-60"
               >
                 {feedbackSubmitting ? 'Publishing...' : 'Publish Feedback'}
               </button>
@@ -973,7 +973,7 @@ function bookingStatusButton(
       <button
         type="button"
         onClick={() => onOpenFeedback(b)}
-        className="px-3 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1d4ed8] rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+        className="px-3 py-2 text-xs font-bold text-[#0B1F3A] bg-[#E0A326] hover:bg-[#D19318] rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
       >
         <Star className="w-3.5 h-3.5" />
         Leave Feedback

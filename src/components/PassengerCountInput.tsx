@@ -73,19 +73,19 @@ export const PassengerCountInput: React.FC<PassengerCountInputProps> = ({
       <label htmlFor={id} className="block text-xs font-medium text-slate-600 mb-1.5">
         {label}
       </label>
-      <div className="flex items-stretch w-full min-h-[44px] bg-white border border-slate-200 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-[#2563EB]/30 focus-within:border-[#2563EB] transition-colors">
+      <div className="flex items-stretch w-full min-h-[44px] bg-white border border-[#E8DFCE] rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-[#C88A14]/30 focus-within:border-[#C88A14] transition-colors">
         <button
           type="button"
           onClick={() => step(-1)}
           disabled={value <= min}
           aria-label="Decrease passengers"
-          className="w-10 shrink-0 flex items-center justify-center text-[#102A43] hover:bg-[#F5F7FA] disabled:text-slate-300 disabled:hover:bg-transparent border-r border-slate-200 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="w-10 shrink-0 flex items-center justify-center text-[#0B1F3A] hover:bg-[#FBF8F1] disabled:text-slate-300 disabled:hover:bg-transparent border-r border-[#E8DFCE] transition-colors cursor-pointer disabled:cursor-not-allowed"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
 
         <div className="relative flex-1 flex items-center min-w-0">
-          <Users className="w-3.5 h-3.5 text-slate-400 ml-2.5 shrink-0 pointer-events-none" />
+          <Users className="w-3.5 h-3.5 text-[#9A6506] ml-2.5 shrink-0 pointer-events-none" />
           <input
             id={id}
             type="text"
@@ -99,7 +99,7 @@ export const PassengerCountInput: React.FC<PassengerCountInputProps> = ({
             }}
             onChange={handleInputChange}
             onBlur={commitDraft}
-            className="w-full px-2 py-2 text-sm font-medium text-center text-[#102A43] bg-transparent focus:outline-none tabular-nums"
+            className="w-full px-2 py-2 text-sm font-medium text-center text-[#0B1F3A] bg-transparent focus:outline-none tabular-nums"
           />
         </div>
 
@@ -108,7 +108,7 @@ export const PassengerCountInput: React.FC<PassengerCountInputProps> = ({
           onClick={() => step(1)}
           disabled={value >= max}
           aria-label="Increase passengers"
-          className="w-10 shrink-0 flex items-center justify-center text-[#102A43] hover:bg-[#F5F7FA] disabled:text-slate-300 disabled:hover:bg-transparent border-l border-slate-200 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="w-10 shrink-0 flex items-center justify-center text-[#0B1F3A] hover:bg-[#FBF8F1] disabled:text-slate-300 disabled:hover:bg-transparent border-l border-[#E8DFCE] transition-colors cursor-pointer disabled:cursor-not-allowed"
         >
           <Plus className="w-3.5 h-3.5" />
         </button>

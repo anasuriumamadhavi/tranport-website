@@ -80,18 +80,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   };
 
   return (
-    <section className="bg-[#F5F7FA] min-h-[85vh] py-10 sm:py-14">
+    <section className="bg-[#FBF8F1] min-h-[85vh] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header Banner */}
-        <div className="bg-[#102A43] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="bg-[#0B1F3A] border-b-2 border-[#C88A14] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold tracking-wide text-[#F59E0B]">
+            <p className="text-xs font-semibold tracking-wide text-[#F3BA42]">
               Owned Fleet Services · {companyName}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
               Dedicated Car & Bus Services for Every Journey
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-amber-50/85 leading-relaxed">
               Every service is dispatched directly from our company-owned fleet depot in Visakhapatnam—never
               outsourced to unverified brokers. Book active lines immediately or register priority access for
               upcoming fleet expansions.
@@ -101,15 +101,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenGallery()}
-              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-[#C88A14]/40 text-white text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              <Camera className="w-4 h-4 text-[#F59E0B]" />
+              <Camera className="w-4 h-4 text-[#F3BA42]" />
               Browse Fleet Gallery
             </button>
             <button
               type="button"
               onClick={onContactDesk}
-              className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs sm:text-sm font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               Request Custom Charter
             </button>
@@ -120,7 +120,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <div className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#102A43] tracking-tight">
+              <h2 className="text-2xl font-bold text-[#0B1F3A] tracking-tight">
                 Active Fleet Services ({activeServices.length})
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -135,12 +135,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               return (
                 <article
                   key={srv.id}
-                  className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
+                  className="bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
                 >
                   <div>
-                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden relative">
+                    <div className="aspect-[16/10] bg-[#FBF8F1] overflow-hidden relative">
                       {isBroken ? (
-                        <div className="w-full h-full flex items-center justify-center bg-[#102A43] text-white text-xs font-semibold">
+                        <div className="w-full h-full flex items-center justify-center bg-[#0B1F3A] text-[#F3BA42] text-xs font-semibold">
                           {srv.idealFleet}
                         </div>
                       ) : (
@@ -156,21 +156,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
                     <div className="p-6 space-y-3">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-xs font-mono font-bold text-[#2563EB]">{srv.num}.</span>
+                        <span className="text-xs font-mono font-bold text-[#9A6506]">{srv.num}.</span>
                         <span className="text-xs font-medium text-slate-500 flex items-center gap-1 tabular-nums">
-                          <Users className="w-3.5 h-3.5 text-slate-400" />
+                          <Users className="w-3.5 h-3.5 text-[#9A6506]" />
                           {srv.passengerRange}
                         </span>
                       </div>
 
                       <div>
-                        <h3 className="text-lg font-bold text-[#102A43]">{srv.title}</h3>
+                        <h3 className="text-lg font-bold text-[#0B1F3A]">{srv.title}</h3>
                         <p className="text-xs font-medium text-slate-500 mt-0.5">{srv.tagline}</p>
                       </div>
 
                       <p className="text-xs text-slate-600 leading-relaxed">{srv.desc}</p>
 
-                      <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                      <div className="pt-2 border-t border-[#E8DFCE]/70 space-y-1.5">
                         {srv.highlights.map((h) => (
                           <p key={h} className="text-xs text-slate-700 flex items-start gap-2">
                             <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -181,15 +181,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-100 space-y-3 bg-slate-50/50">
+                  <div className="px-6 pb-6 pt-3 border-t border-[#E8DFCE]/70 space-y-3 bg-[#FBF8F1]">
                     <p className="text-[11px] font-medium text-slate-500 truncate">
-                      Fleet: <span className="text-[#102A43] font-semibold">{srv.idealFleet}</span>
+                      Fleet: <span className="text-[#0B1F3A] font-semibold">{srv.idealFleet}</span>
                     </p>
                     <div className="flex items-center gap-2.5">
                       <button
                         type="button"
                         onClick={() => onBookService(srv)}
-                        className="flex-1 py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                        className="flex-1 py-2.5 px-4 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                       >
                         Book Service
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenGallery(srv.galleryCategory)}
-                        className="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-200 text-[#102A43] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                        className="py-2.5 px-3 bg-white hover:bg-[#FDF6E3] border border-[#E8DFCE] text-[#0B1F3A] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                       >
                         Photos
                       </button>
@@ -211,14 +211,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
         {/* Upcoming Services & Fleet Expansions Section */}
         {upcomingServices.length > 0 && (
-          <div className="space-y-6 pt-4 border-t border-slate-200">
+          <div className="space-y-6 pt-4 border-t border-[#E8DFCE]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold text-[#F59E0B] flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-[#9A6506] flex items-center gap-1.5">
                   <CalendarClock className="w-4 h-4" />
                   Fleet Expansion Roadmap
                 </p>
-                <h2 className="text-2xl font-bold text-[#102A43] tracking-tight mt-1">
+                <h2 className="text-2xl font-bold text-[#0B1F3A] tracking-tight mt-1">
                   Upcoming Services ({upcomingServices.length})
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -233,12 +233,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 return (
                   <article
                     key={srv.id}
-                    className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between"
+                    className="bg-white border border-[#E8DFCE] rounded-xl overflow-hidden flex flex-col justify-between"
                   >
                     <div>
-                      <div className="aspect-[16/10] bg-slate-100 overflow-hidden relative">
+                      <div className="aspect-[16/10] bg-[#FBF8F1] overflow-hidden relative">
                         {isBroken ? (
-                          <div className="w-full h-full flex items-center justify-center bg-[#102A43] text-white text-xs font-semibold">
+                          <div className="w-full h-full flex items-center justify-center bg-[#0B1F3A] text-[#F3BA42] text-xs font-semibold">
                             {srv.idealFleet}
                           </div>
                         ) : (
@@ -254,7 +254,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
                       <div className="p-6 space-y-3">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-xs font-mono font-bold text-[#F59E0B]">
+                          <span className="text-xs font-mono font-bold text-[#9A6506]">
                             {srv.num} · {srv.launchWindow || 'Launching Soon'}
                           </span>
                           <span className="text-xs font-medium text-slate-500 tabular-nums">
@@ -263,16 +263,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                         </div>
 
                         <div>
-                          <h3 className="text-lg font-bold text-[#102A43]">{srv.title}</h3>
+                          <h3 className="text-lg font-bold text-[#0B1F3A]">{srv.title}</h3>
                           <p className="text-xs font-medium text-slate-500 mt-0.5">{srv.tagline}</p>
                         </div>
 
                         <p className="text-xs text-slate-600 leading-relaxed">{srv.desc}</p>
 
-                        <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                        <div className="pt-2 border-t border-[#E8DFCE]/70 space-y-1.5">
                           {srv.highlights.map((h) => (
                             <p key={h} className="text-xs text-slate-700 flex items-start gap-2">
-                              <Check className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+                              <Check className="w-3.5 h-3.5 text-[#9A6506] shrink-0 mt-0.5" />
                               <span>{h}</span>
                             </p>
                           ))}
@@ -280,14 +280,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-3 border-t border-slate-100 space-y-3 bg-[#F5F7FA]">
+                    <div className="px-6 pb-6 pt-3 border-t border-[#E8DFCE]/70 space-y-3 bg-[#FBF8F1]">
                       <p className="text-[11px] font-medium text-slate-500 truncate">
-                        Planned Fleet: <span className="text-[#102A43] font-semibold">{srv.idealFleet}</span>
+                        Planned Fleet: <span className="text-[#0B1F3A] font-semibold">{srv.idealFleet}</span>
                       </p>
                       <button
                         type="button"
                         onClick={() => handleOpenNotify(srv)}
-                        className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                        className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 text-[#F3BA42] text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                       >
                         <Bell className="w-3.5 h-3.5" />
                         Register Priority / Notify Me
@@ -301,9 +301,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         )}
 
         {/* Custom Corporate & Wedding Dispatch Bar */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white border border-[#E8DFCE] border-l-4 border-l-[#C88A14] rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-lg font-bold text-[#102A43]">Need Multi-Vehicle Coordination or Monthly Contracts?</h3>
+            <h3 className="text-lg font-bold text-[#0B1F3A]">Need Multi-Vehicle Coordination or Monthly Contracts?</h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Combine sedans, SUVs, Tempo Travellers, and 45-seater coaches on a single itinerary with one dispatch team.
             </p>
@@ -311,7 +311,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <button
             type="button"
             onClick={onContactDesk}
-            className="px-5 py-2.5 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-5 py-2.5 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 text-[#F3BA42] text-xs sm:text-sm font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
             Request Dispatch Quote
           </button>
@@ -324,21 +324,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={`Register interest for ${notifyService.title}`}
-          className="fixed inset-0 z-50 bg-[#102A43]/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0B1F3A]/65 backdrop-blur-xs flex items-center justify-center p-4"
         >
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white border border-[#E8DFCE] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold text-[#F59E0B]">
+                <p className="text-xs font-semibold text-[#9A6506]">
                   {notifyService.launchWindow || 'Upcoming Launch'}
                 </p>
-                <h3 className="text-lg font-bold text-[#102A43] mt-0.5">{notifyService.title}</h3>
+                <h3 className="text-lg font-bold text-[#0B1F3A] mt-0.5">{notifyService.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setNotifyService(null)}
                 aria-label="Close modal"
-                className="p-1.5 text-slate-500 hover:bg-[#F5F7FA] rounded-lg cursor-pointer"
+                className="p-1.5 text-slate-500 hover:bg-[#FBF8F1] rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -352,7 +352,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setNotifyService(null)}
-                  className="w-full py-2.5 bg-[#102A43] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                  className="w-full py-2.5 bg-[#0B1F3A] text-white text-xs font-semibold rounded-lg cursor-pointer"
                 >
                   Done
                 </button>
@@ -366,7 +366,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     required
                     value={reqName}
                     onChange={(e) => setReqName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -377,7 +377,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       required
                       value={reqPhone}
                       onChange={(e) => setReqPhone(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg"
                     />
                   </div>
                   <div>
@@ -386,7 +386,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       type="email"
                       value={reqEmail}
                       onChange={(e) => setReqEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg"
                     />
                   </div>
                 </div>
@@ -397,7 +397,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     required
                     value={reqNotes}
                     onChange={(e) => setReqNotes(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-[#E8DFCE] rounded-lg"
                   />
                 </div>
                 {reqError && (
@@ -409,14 +409,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setNotifyService(null)}
-                    className="px-4 py-2 text-xs font-semibold bg-[#F5F7FA] text-[#102A43] rounded-lg cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold bg-[#FBF8F1] border border-[#E8DFCE] text-[#0B1F3A] rounded-lg cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={reqSaving}
-                    className="px-4 py-2 text-xs font-semibold bg-[#2563EB] hover:bg-[#1d4ed8] text-white rounded-lg cursor-pointer disabled:opacity-60"
+                    className="px-4 py-2 text-xs font-bold bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] rounded-lg cursor-pointer disabled:opacity-60"
                   >
                     {reqSaving ? 'Submitting...' : 'Submit Priority Request'}
                   </button>

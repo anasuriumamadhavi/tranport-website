@@ -42,19 +42,19 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
   });
 
   return (
-    <section className="bg-[#F5F7FA] min-h-[85vh] py-10 sm:py-14">
+    <section className="bg-[#FBF8F1] min-h-[85vh] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header Banner */}
-        <div className="bg-[#102A43] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="bg-[#0B1F3A] border-b-2 border-[#C88A14] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold tracking-wide text-[#F59E0B] flex items-center gap-1.5">
+            <p className="text-xs font-semibold tracking-wide text-[#F3BA42] flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" />
               Curated Travel Packages · {companyName}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
               All-Inclusive City, Hill Station & Pilgrimage Packages
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-amber-50/85 leading-relaxed">
               Pre-planned itineraries operated exclusively with our company-owned fleet. Fixed transparent base tariffs,
               verified local drivers, and instant route prefill into booking.
             </p>
@@ -62,7 +62,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
           <button
             type="button"
             onClick={onContactDesk}
-            className="px-5 py-2.5 bg-[#F59E0B] hover:bg-amber-400 text-[#102A43] text-xs sm:text-sm font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="px-5 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs sm:text-sm font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             Request Custom Itinerary
           </button>
@@ -79,8 +79,8 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                 onClick={() => setTypeFilter(tab)}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#102A43] text-white'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    ? 'bg-[#0B1F3A] text-[#F3BA42]'
+                    : 'bg-white text-slate-600 border border-[#E8DFCE] hover:bg-[#FDF6E3] hover:text-[#0B1F3A]'
                 }`}
               >
                 {tab === 'All' ? 'All Packages' : tab}
@@ -91,8 +91,8 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
 
         {/* Packages Grid */}
         {visiblePackages.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-            <p className="text-base font-bold text-[#102A43]">No packages found in this category</p>
+          <div className="bg-white border border-[#E8DFCE] rounded-xl p-12 text-center">
+            <p className="text-base font-bold text-[#0B1F3A]">No packages found in this category</p>
             <p className="text-xs text-slate-500 mt-1">Switch filters or request a custom group itinerary from our desk.</p>
           </div>
         ) : (
@@ -102,13 +102,13 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
               return (
                 <article
                   key={pkg.id}
-                  className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
+                  className="bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
                 >
                   <div>
-                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <div className="aspect-[16/10] bg-[#FBF8F1] overflow-hidden">
                       {isBroken || !pkg.imageUrl ? (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-[#102A43] text-white p-4 text-center">
-                          <MapPin className="w-6 h-6 text-[#F59E0B] mb-2" />
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-[#0B1F3A] text-white p-4 text-center">
+                          <MapPin className="w-6 h-6 text-[#F3BA42] mb-2" />
                           <span className="text-xs font-semibold">{pkg.title}</span>
                         </div>
                       ) : (
@@ -124,21 +124,21 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
 
                     <div className="p-6 space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-[#2563EB]">{pkg.packageType}</span>
+                        <span className="font-semibold text-[#9A6506]">{pkg.packageType}</span>
                         <span className="text-slate-500 font-medium inline-flex items-center gap-1 tabular-nums">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                          <Calendar className="w-3.5 h-3.5 text-[#9A6506]" />
                           {pkg.durationLabel}
                         </span>
                       </div>
 
                       <div>
-                        <h2 className="text-lg font-bold text-[#102A43] leading-snug">{pkg.title}</h2>
+                        <h2 className="text-lg font-bold text-[#0B1F3A] leading-snug">{pkg.title}</h2>
                         <p className="text-xs text-slate-500 mt-1">{pkg.subtitle}</p>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 pt-1 tabular-nums">
                         <span className="inline-flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5 text-[#2563EB]" />
+                          <Users className="w-3.5 h-3.5 text-[#9A6506]" />
                           Up to {pkg.passengerCount} Pax
                         </span>
                         <span className="text-slate-300">·</span>
@@ -147,8 +147,8 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                         <span>{pkg.recommendedCategory}</span>
                       </div>
 
-                      <div className="pt-2.5 border-t border-slate-100 space-y-1.5">
-                        <p className="text-[11px] font-semibold text-[#102A43]">Itinerary Highlights</p>
+                      <div className="pt-2.5 border-t border-[#E8DFCE]/70 space-y-1.5">
+                        <p className="text-[11px] font-semibold text-[#0B1F3A]">Itinerary Highlights</p>
                         {pkg.itineraryHighlights.slice(0, 3).map((item) => (
                           <p key={item} className="text-xs text-slate-600 flex items-start gap-2">
                             <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -159,17 +159,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+                  <div className="px-6 py-4 border-t border-[#E8DFCE]/70 bg-[#FBF8F1] flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[11px] text-slate-500">{pkg.priceUnitLabel}</p>
-                      <p className="text-lg font-extrabold text-[#102A43] tabular-nums">
+                      <p className="text-lg font-extrabold text-[#0B1F3A] tabular-nums">
                         {formatINR(pkg.packagePriceInr)}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onBookPackage(pkg)}
-                      className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                      className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs font-bold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                     >
                       Book Package
                       <ArrowRight className="w-3.5 h-3.5" />

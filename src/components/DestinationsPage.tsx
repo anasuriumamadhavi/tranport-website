@@ -32,18 +32,18 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
   });
 
   return (
-    <section className="bg-[#F5F7FA] min-h-[85vh] py-10 sm:py-14">
+    <section className="bg-[#FBF8F1] min-h-[85vh] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Top Destinations Banner */}
-        <div className="bg-[#102A43] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="bg-[#0B1F3A] border-b-2 border-[#C88A14] text-white rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold tracking-wide text-[#F59E0B]">
+            <p className="text-xs font-semibold tracking-wide text-[#F3BA42]">
               Direct Fleet Corridors · {companyName}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
               Featured Destinations from Visakhapatnam
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-amber-50/85 leading-relaxed">
               Book private chauffeur-driven cars, SUVs, Tempo Travellers, and luxury buses directly from
               Visakhapatnam to Eastern Ghats hill stations, coastal shrines, and intercity hubs with transparent
               distance estimates.
@@ -53,7 +53,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
             <button
               type="button"
               onClick={onExploreFleet}
-              className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2.5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-xs sm:text-sm font-bold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               Inspect All Vehicles
             </button>
@@ -70,8 +70,8 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
                 onClick={() => setGroupFilter(tab)}
                 className={`px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   groupFilter === tab
-                    ? 'bg-[#102A43] text-white'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#0B1F3A] text-[#F3BA42]'
+                    : 'bg-white border border-[#E8DFCE] text-slate-700 hover:bg-[#FDF6E3] hover:text-[#0B1F3A]'
                 }`}
               >
                 {tab}
@@ -85,8 +85,8 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
 
         {/* Destinations Grid */}
         {filtered.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-            <p className="text-base font-bold text-[#102A43]">No destinations match this vehicle filter</p>
+          <div className="bg-white border border-[#E8DFCE] rounded-xl p-12 text-center">
+            <p className="text-base font-bold text-[#0B1F3A]">No destinations match this vehicle filter</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -95,12 +95,12 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
               return (
                 <article
                   key={dest.id}
-                  className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
+                  className="bg-white border border-[#E8DFCE] hover:border-[#C88A14]/60 rounded-xl overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-md"
                 >
                   <div>
-                    <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+                    <div className="aspect-[4/3] bg-[#FBF8F1] overflow-hidden relative">
                       {isBroken ? (
-                        <div className="w-full h-full flex items-center justify-center bg-[#102A43] text-white text-xs font-semibold">
+                        <div className="w-full h-full flex items-center justify-center bg-[#0B1F3A] text-[#F3BA42] text-xs font-semibold">
                           {dest.name}
                         </div>
                       ) : (
@@ -116,27 +116,27 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
 
                     <div className="p-6 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                        <span className="font-semibold text-[#2563EB] flex items-center gap-1">
+                        <span className="font-semibold text-[#9A6506] flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5" />
                           {dest.region}
                         </span>
                         <span className="font-medium tabular-nums flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <Clock className="w-3.5 h-3.5 text-[#9A6506]" />
                           {dest.distanceKm} km · {dest.durationText}
                         </span>
                       </div>
 
                       <div>
-                        <h2 className="text-lg font-bold text-[#102A43]">{dest.name}</h2>
+                        <h2 className="text-lg font-bold text-[#0B1F3A]">{dest.name}</h2>
                         <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-                          <Navigation className="w-3 h-3 text-slate-400 shrink-0" />
+                          <Navigation className="w-3 h-3 text-[#C88A14] shrink-0" />
                           <span className="truncate">{dest.routeSummary}</span>
                         </p>
                       </div>
 
                       <p className="text-xs text-slate-600 leading-relaxed">{dest.description}</p>
 
-                      <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                      <div className="pt-2 border-t border-[#E8DFCE]/70 space-y-1.5">
                         {dest.highlights.map((h) => (
                           <p key={h} className="text-xs text-slate-700 flex items-start gap-2">
                             <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -147,17 +147,17 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-100 bg-slate-50/50 space-y-3">
+                  <div className="px-6 pb-6 pt-3 border-t border-[#E8DFCE]/70 bg-[#FBF8F1] space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#102A43]">{dest.recommendedCategory}</span>
-                      <span className="font-bold text-[#2563EB] tabular-nums">
+                      <span className="font-semibold text-[#0B1F3A]">{dest.recommendedCategory}</span>
+                      <span className="font-bold text-[#9A6506] tabular-nums">
                         {dest.startingEstimateLabel}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => onBookDestination(dest)}
-                      className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                      className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] border border-[#C88A14]/40 text-[#F3BA42] text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                     >
                       Book Vehicle to {dest.name.split('&')[0].trim()}
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -192,19 +192,19 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
   const telHref = enquiry ? sanitizeTelHref(enquiry.phone) : null;
 
   return (
-    <section className="py-12 bg-[#F5F7FA] min-h-[82vh]">
+    <section className="py-12 bg-[#FBF8F1] min-h-[82vh]">
       <div className="max-w-2xl mx-auto px-4 space-y-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
-          <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="bg-white border border-[#E8DFCE] border-t-2 border-t-[#C88A14] rounded-xl p-6 shadow-xs space-y-5">
+          <div className="flex items-start justify-between gap-4 border-b border-[#E8DFCE]/70 pb-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#FDF6E3] border border-[#E8DFCE] text-[#9A6506] flex items-center justify-center shrink-0">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-lg font-bold text-[#102A43]">
+                <h1 className="text-lg font-bold text-[#0B1F3A]">
                   Customer Enquiry Reply Desk
                 </h1>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Administrator-verified customer response · Vizag Jagan Travels
                 </p>
               </div>
@@ -212,7 +212,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
             <button
               type="button"
               onClick={onExit}
-              className="text-xs font-semibold text-slate-500 hover:text-[#102A43] cursor-pointer"
+              className="text-xs font-semibold text-[#9A6506] hover:text-[#0B1F3A] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Back to Home
             </button>
@@ -247,7 +247,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
               <button
                 type="button"
                 onClick={onLogout}
-                className="px-4 py-2 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white text-xs font-semibold rounded-lg cursor-pointer"
               >
                 Sign Out &amp; Sign In as Administrator
               </button>
@@ -258,7 +258,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                 <div
                   className={`p-3.5 rounded-lg border text-xs ${
                     linkCheck.status === 'ready'
-                      ? 'bg-blue-50/70 border-blue-200 text-[#102A43]'
+                      ? 'bg-[#FDF6E3] border-[#E8DFCE] text-[#0B1F3A]'
                       : 'bg-amber-50 border-amber-200 text-amber-900'
                   }`}
                 >
@@ -277,15 +277,15 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleAdminSignIn} className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#102A43]">
-                    <Lock className="w-4 h-4 text-[#2563EB]" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0B1F3A]">
+                    <Lock className="w-4 h-4 text-[#9A6506]" />
                     <span>Sign In with Administrator Credentials to Reply</span>
                   </div>
 
                   {maskedAdminEmail && !envPasscodeConfigured && (
-                    <p className="text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200 rounded-lg px-3 py-2">
+                    <p className="text-xs text-slate-600 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg px-3 py-2">
                       Registered Admin Account:{' '}
-                      <span className="font-mono font-semibold text-[#102A43]">
+                      <span className="font-mono font-semibold text-[#0B1F3A]">
                         {maskedAdminEmail}
                       </span>
                     </p>
@@ -302,7 +302,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="jagantravelsvizag@gmail.com"
-                        className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                       />
                     </div>
                   )}
@@ -318,13 +318,13 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                        className="w-full px-3.5 py-2.5 pr-10 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#102A43] cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#0B1F3A] cursor-pointer"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -340,7 +340,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                   <button
                     type="submit"
                     disabled={authLoading}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {authLoading ? 'Verifying Administrator...' : 'Verify Admin Login & Open Reply Form'}
                   </button>
@@ -357,22 +357,22 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenDashboard}
-                className="px-4 py-2 bg-[#102A43] text-white rounded-lg font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white rounded-lg font-semibold cursor-pointer"
               >
                 Open Admin Dashboard
               </button>
             </div>
           ) : enquiry ? (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F5F7FA] border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg px-3.5 py-2.5 text-xs">
                 <span className="text-slate-600 flex items-center gap-1.5">
                   <Shield className="w-3.5 h-3.5 text-emerald-700" />
-                  Signed in as <strong className="text-[#102A43]">{user.email}</strong>
+                  Signed in as <strong className="text-[#0B1F3A]">{user.email}</strong>
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded font-semibold ${
                     enquiry.status === 'New'
-                      ? 'bg-blue-100 text-blue-800'
+                      ? 'bg-[#FDF6E3] border border-[#E8DFCE] text-[#9A6506]'
                       : enquiry.status === 'Replied'
                       ? 'bg-emerald-100 text-emerald-800'
                       : 'bg-slate-200 text-slate-800'
@@ -382,18 +382,18 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                 </span>
               </div>
 
-              <div className="border border-slate-200 rounded-xl p-4 space-y-3 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="border border-[#E8DFCE] rounded-xl p-4 space-y-3 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8DFCE]/70 pb-3">
                   <div>
-                    <p className="text-[11px] font-semibold text-slate-500 uppercase">
+                    <p className="text-[11px] font-semibold text-[#9A6506] uppercase">
                       {enquiry.source} · {enquiry.createdAt.slice(0, 10)}
                     </p>
-                    <p className="text-sm font-bold text-[#102A43]">{enquiry.subject}</p>
+                    <p className="text-sm font-bold text-[#0B1F3A]">{enquiry.subject}</p>
                   </div>
                   {telHref && (
                     <a
                       href={telHref}
-                      className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       Call Customer ({enquiry.phone})
@@ -403,21 +403,21 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
                   <p className="flex items-center gap-2">
-                    <User className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <User className="w-3.5 h-3.5 text-[#9A6506] shrink-0" />
                     <strong>{enquiry.name}</strong>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#9A6506] shrink-0" />
                     <span>{enquiry.phone}</span>
                   </p>
                   <p className="flex items-center gap-2 sm:col-span-2">
-                    <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[#9A6506] shrink-0" />
                     <span>{hasValidCustomerEmail ? enquiry.email : 'Email not provided'}</span>
                   </p>
                 </div>
 
-                <div className="p-3 bg-[#F5F7FA] border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed">
-                  <p className="font-semibold text-[#102A43] mb-1">Original Customer Message:</p>
+                <div className="p-3 bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg text-xs text-slate-700 leading-relaxed">
+                  <p className="font-semibold text-[#0B1F3A] mb-1">Original Customer Message:</p>
                   <p>{enquiry.message}</p>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenDashboard}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     Open Enquiries in Admin Dashboard
                     <ArrowRight className="w-4 h-4" />
@@ -460,7 +460,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenDashboard}
-                    className="w-full py-2.5 px-4 bg-[#102A43] hover:bg-[#1a3c5e] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 bg-[#0B1F3A] hover:bg-[#143159] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     Open Admin Dashboard for Follow-ups
                     <ArrowRight className="w-4 h-4" />
@@ -473,14 +473,14 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenDashboard}
-                    className="px-4 py-2 bg-[#102A43] text-white font-semibold rounded-lg cursor-pointer"
+                    className="px-4 py-2 bg-[#0B1F3A] hover:bg-[#143159] text-white font-semibold rounded-lg cursor-pointer"
                   >
                     Open Admin Dashboard
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSendReply} className="space-y-4 border-t border-slate-100 pt-4">
-                  <h2 className="text-sm font-bold text-[#102A43]">Send Custom Email Reply</h2>
+                <form onSubmit={handleSendReply} className="space-y-4 border-t border-[#E8DFCE]/70 pt-4">
+                  <h2 className="text-sm font-bold text-[#0B1F3A]">Send Custom Email Reply</h2>
 
                   <div>
                     <label className="block text-xs font-medium text-slate-600 mb-1">
@@ -490,7 +490,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                       type="email"
                       readOnly
                       value={enquiry.email}
-                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-700"
+                      className="w-full px-3.5 py-2 text-sm bg-[#FBF8F1] border border-[#E8DFCE] rounded-lg text-slate-700"
                     />
                   </div>
 
@@ -504,7 +504,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                       maxLength={180}
                       value={replySubject}
                       onChange={(e) => setReplySubject(e.target.value)}
-                      className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                      className="w-full px-3.5 py-2 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                     />
                   </div>
 
@@ -519,7 +519,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                       value={replyMessage}
                       onChange={(e) => setReplyMessage(e.target.value)}
                       placeholder="Write your personalized response, fare quotation, or vehicle availability details..."
-                      className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg text-[#102A43]"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#E8DFCE] rounded-lg text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C88A14]/35 focus:border-[#C88A14]"
                     />
                   </div>
 
@@ -533,7 +533,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                     <button
                       type="submit"
                       disabled={sending}
-                      className="flex-1 py-2.5 px-5 bg-[#2563EB] hover:bg-[#1d4ed8] text-white text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                      className="flex-1 py-2.5 px-5 bg-[#E0A326] hover:bg-[#D19318] text-[#0B1F3A] text-sm font-semibold rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
                     >
                       <Send className="w-4 h-4" />
                       {sending ? 'Sending Reply...' : 'Send Reply to Customer'}
@@ -541,7 +541,7 @@ export const EnquiryReplyPage: React.FC<EnquiryReplyPageProps> = ({
                     <button
                       type="button"
                       onClick={onOpenDashboard}
-                      className="py-2.5 px-4 bg-white border border-slate-200 hover:bg-slate-50 text-[#102A43] text-sm font-semibold rounded-lg cursor-pointer"
+                      className="py-2.5 px-4 bg-[#FBF8F1] border border-[#E8DFCE] hover:bg-[#FDF6E3] text-[#0B1F3A] text-sm font-semibold rounded-lg cursor-pointer"
                     >
                       Open Dashboard
                     </button>

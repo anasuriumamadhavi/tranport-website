@@ -13,7 +13,7 @@ export const FloatingCallButton: React.FC<{ settings?: WebsiteSettings | null }>
       href={telHref}
       aria-label={`Call ${companyName}`}
       title="Call Us"
-      className="pointer-events-auto h-12 w-12 rounded-full bg-[#2563EB] hover:bg-[#1d4ed8] active:scale-95 text-white shadow-lg ring-2 ring-white/90 flex items-center justify-center shrink-0 transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+      className="pointer-events-auto h-12 w-12 rounded-full bg-[#0B1F3A] hover:bg-[#143159] active:scale-95 text-[#F3BA42] shadow-xl ring-2 ring-[#E0A326] flex items-center justify-center shrink-0 transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C88A14]"
     >
       <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
     </a>
