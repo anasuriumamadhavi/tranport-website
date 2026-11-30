@@ -17,7 +17,9 @@ export type BookingStatus =
   | 'Pending'
   | 'Confirmed'
   | 'Driver Assigned'
+  | 'Dispatched'
   | 'In Progress'
+  | 'In-Transit'
   | 'Completed'
   | 'Cancellation Requested'
   | 'Cancelled'
@@ -389,3 +391,43 @@ export interface TravelPackage {
   active: boolean;
   createdAt: string;
 }
+
+export interface VisitorActivePageBreakdown {
+  page: string;
+  count: number;
+}
+
+export interface LiveVisitorSnapshot {
+  activeVisitors: number;
+  todayVisitors: number;
+  todayPageViews: number;
+  totalVisits: number;
+  totalPageViews: number;
+  peakLiveToday: number;
+  activePages: VisitorActivePageBreakdown[];
+  updatedAt: string;
+}
+
+export type BookingTrackingStage = 'Confirmed' | 'Dispatched' | 'In-Transit' | 'Completed';
+
+export interface BookingTrackingSnapshot {
+  bookingCode: string;
+  bookingStatus: BookingStatus;
+  stage: BookingTrackingStage | 'Pending' | 'Cancelled' | 'Rejected' | 'Cancellation Requested';
+  stageIndex: number;
+  vehicleName: string;
+  vehicleCategory: VehicleCategory;
+  tripType: TripType;
+  journeyDate: string;
+  journeyTime: string;
+  estimatedDistanceKm: number;
+  estimatedDurationText: string;
+  driverAssigned: boolean;
+  driverName?: string;
+  driverPhone?: string;
+  pickupLocation?: string;
+  dropLocation?: string;
+  isOwnerView: boolean;
+  updatedAt: string;
+}
+

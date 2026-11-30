@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Activity,
   ArrowDown,
   ArrowUp,
   BarChart3,
@@ -13,6 +14,7 @@ import {
   DollarSign,
   Download,
   Edit3,
+  Eye,
   KeyRound,
   LayoutDashboard,
   Mail,
@@ -41,6 +43,7 @@ import {
   GalleryCategory,
   GalleryItem,
   HeroSlide,
+  LiveVisitorSnapshot,
   PackageType,
   PaymentRecord,
   PricingConfig,
@@ -94,6 +97,9 @@ interface AdminOverviewKpis {
   upcomingTrips: number;
   totalRevenue: number;
   pendingEnquiries: number;
+  liveVisitors?: number;
+  todayVisitors?: number;
+  totalVisits?: number;
 }
 
 interface CustomerRow {
@@ -177,6 +183,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   const [kpis, setKpis] = useState<AdminOverviewKpis | null>(null);
+  const [visitorSnapshot, setVisitorSnapshot] = useState<LiveVisitorSnapshot | null>(null);
+  const [visitorStreamLive, setVisitorStreamLive] = useState(false);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [drivers, setDrivers] = useState<Array<Driver & { tripCount?: number }>>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -308,7 +316,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setError(null);
     try {
       const [ov, veh, drv, bkg, prc, cst, pay, enq, rep, setRes, galRes, srvRes, dstRes, pkgRes, credRes] = await Promise.all([
-        apiFetch<{ kpis: AdminOverviewKpis }>('/api/admin/overview', {}, token),
+        apiFetch<{ kpis: AdminOverviewKpis; visitorSnapshot?: LiveVisitorSnapshot }>('/api/admin/overview', {}, token),
         apiFetch<{ vehicles: Vehicle[] }>('/api/admin/vehicles', {}, token),
         apiFetch<{ drivers: Array<Driver & { tripCount?: number }> }>('/api/admin/drivers', {}, token),
         apiFetch<{ bookings: Booking[] }>('/api/admin/bookings', {}, token),
@@ -325,6 +333,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         apiFetch<{ credentials: AdminCredentialInfo }>('/api/auth/admin/credentials', {}, token),
       ]);
       setKpis(ov.kpis);
+      if (ov.visitorSnapshot) {
+        setVisitorSnapshot(ov.visitorSnapshot);
+      }
       setVehicles(veh.vehicles);
       setDrivers(drv.drivers);
       setBookings(bkg.bookings);
@@ -353,6 +364,92 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       setTab(initialTab);
     }
   }, [initialTab]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let controller = new AbortController();
+    let reconnectTimer: number | null = null;
+
+    const applySnapshot = (snap: LiveVisitorSnapshot) => {
+      if (cancelled) return;
+      setVisitorSnapshot(snap);
+      setKpis((prev) =>
+        prev
+          ? {
+              ...prev,
+              liveVisitors: snap.activeVisitors,
+              todayVisitors: snap.todayVisitors,
+              totalVisits: snap.totalVisits,
+            }
+          : prev
+      );
+    };
+
+    const connectVisitorStream = async () => {
+      if (cancelled) return;
+      controller = new AbortController();
+      try {
+        const res = await fetch('/api/admin/visitors/stream', {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        });
+        if (!res.ok || !res.body) {
+          throw new Error('Visitor stream unavailable');
+        }
+        setVisitorStreamLive(true);
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (!cancelled) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\n\n');
+          buffer = frames.pop() ?? '';
+          for (const frame of frames) {
+            const dataLine = frame
+              .split('\n')
+              .find((line) => line.startsWith('data: '));
+            if (dataLine) {
+              try {
+                const parsed = JSON.parse(dataLine.slice(6)) as LiveVisitorSnapshot;
+                applySnapshot(parsed);
+              } catch {
+                // ignore malformed frame
+              }
+            }
+          }
+        }
+      } catch {
+        // Fallback snapshot fetch & reconnect
+        if (!cancelled) {
+          setVisitorStreamLive(false);
+          apiFetch<{ snapshot: LiveVisitorSnapshot }>('/api/admin/visitors', {}, token)
+            .then((r) => applySnapshot(r.snapshot))
+            .catch(() => {});
+        }
+      } finally {
+        if (!cancelled) {
+          setVisitorStreamLive(false);
+          reconnectTimer = window.setTimeout(() => {
+            void connectVisitorStream();
+          }, 4000);
+        }
+      }
+    };
+
+    void connectVisitorStream();
+
+    return () => {
+      cancelled = true;
+      setVisitorStreamLive(false);
+      controller.abort();
+      if (reconnectTimer !== null) {
+        window.clearTimeout(reconnectTimer);
+      }
+    };
+  }, [token]);
 
   useEffect(() => {
     void loadAllAdminData();
@@ -1268,14 +1365,42 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <h1 className="text-xl font-bold text-[#102A43] capitalize">{tab} Management</h1>
                 <p className="text-xs text-slate-500">Live company fleet, dispatch, pricing, and revenue records</p>
               </div>
-              <button
-                type="button"
-                onClick={loadAllAdminData}
-                className="px-3.5 py-2 text-xs font-semibold bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] rounded-lg flex items-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                Refresh Data
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="px-3.5 py-2 bg-[#F5F7FA] border border-slate-200 rounded-lg flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      visitorStreamLive ? 'bg-emerald-600 animate-pulse' : 'bg-slate-400'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="text-slate-600 font-medium">Live Visitors</span>
+                  <span className="font-bold text-emerald-700 tabular-nums">
+                    {visitorSnapshot?.activeVisitors ?? kpis?.liveVisitors ?? 0}
+                  </span>
+                  <span className="text-slate-300" aria-hidden="true">·</span>
+                  <span className="text-slate-500">
+                    Today{' '}
+                    <strong className="text-[#102A43] tabular-nums">
+                      {visitorSnapshot?.todayVisitors ?? kpis?.todayVisitors ?? 0}
+                    </strong>
+                  </span>
+                  <span className="text-slate-300 hidden sm:inline" aria-hidden="true">·</span>
+                  <span className="text-slate-500 hidden sm:inline">
+                    Total{' '}
+                    <strong className="text-[#102A43] tabular-nums">
+                      {visitorSnapshot?.totalVisits ?? kpis?.totalVisits ?? 0}
+                    </strong>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadAllAdminData}
+                  className="px-3.5 py-2 text-xs font-semibold bg-[#F5F7FA] hover:bg-slate-200 text-[#102A43] rounded-lg flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                  Refresh Data
+                </button>
+              </div>
             </div>
 
             {notice && (
@@ -1296,8 +1421,95 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             )}
 
             {/* OVERVIEW TAB */}
-            {tab === 'overview' && kpis && (
+            {tab === 'overview' && (
               <div className="space-y-6">
+                {/* Live Visitor Telemetry Card */}
+                <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <Activity className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h2 className="text-sm font-bold text-[#102A43]">Live Website Visitors</h2>
+                        <p className="text-xs text-slate-500">
+                          {visitorStreamLive
+                            ? 'Real-time SSE stream active · Updates automatically as visitors browse'
+                            : 'Syncing live visitor traffic'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          visitorStreamLive ? 'bg-emerald-600 animate-pulse' : 'bg-amber-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-semibold text-[#102A43]">
+                        {visitorStreamLive ? 'Live Connected' : 'Reconnecting'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                    <div>
+                      <p className="text-xs text-slate-500">Online Now</p>
+                      <p className="text-2xl font-bold text-emerald-700 tabular-nums mt-0.5">
+                        {visitorSnapshot?.activeVisitors ?? kpis?.liveVisitors ?? 0}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Visitors Today</p>
+                      <p className="text-2xl font-bold text-[#102A43] tabular-nums mt-0.5">
+                        {visitorSnapshot?.todayVisitors ?? kpis?.todayVisitors ?? 0}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Page Views Today</p>
+                      <p className="text-2xl font-bold text-[#102A43] tabular-nums mt-0.5">
+                        {visitorSnapshot?.todayPageViews ?? 0}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">Peak Online Today</p>
+                      <p className="text-2xl font-bold text-[#102A43] tabular-nums mt-0.5">
+                        {visitorSnapshot?.peakLiveToday ?? 0}
+                      </p>
+                    </div>
+                    <div className="col-span-2 sm:col-span-1">
+                      <p className="text-xs text-slate-500">All-Time Visits</p>
+                      <p className="text-2xl font-bold text-[#102A43] tabular-nums mt-0.5">
+                        {visitorSnapshot?.totalVisits ?? kpis?.totalVisits ?? 0}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#102A43]">
+                      <Eye className="w-3.5 h-3.5 text-[#2563EB]" />
+                      Active Pages Now:
+                    </span>
+                    {!visitorSnapshot || visitorSnapshot.activePages.length === 0 ? (
+                      <span className="text-slate-400">No active public visitors at this second</span>
+                    ) : (
+                      visitorSnapshot.activePages.map((item, idx) => (
+                        <React.Fragment key={item.page}>
+                          {idx > 0 && (
+                            <span className="text-slate-300" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                          <span className="tabular-nums">
+                            {item.page} <strong className="text-[#102A43]">({item.count})</strong>
+                          </span>
+                        </React.Fragment>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {kpis && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {[
                     { label: 'Total Vehicles', value: kpis.totalVehicles },
@@ -1315,6 +1527,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
                   ))}
                 </div>
+                )}
 
                 <div className="bg-white border border-slate-200 rounded-xl p-5">
                   <div className="flex items-center justify-between mb-3">
@@ -1588,7 +1801,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               'Pending',
                               'Confirmed',
                               'Driver Assigned',
+                              'Dispatched',
                               'In Progress',
+                              'In-Transit',
                               'Completed',
                               'Cancellation Requested',
                               'Cancelled',

@@ -438,7 +438,8 @@ export async function dispatchBookingStatusEmail(
       return { sent: false, error: msg };
     }
 
-    const attachInvoice = newStatus === 'Confirmed' || newStatus === 'Driver Assigned';
+    const attachInvoice =
+      newStatus === 'Confirmed' || newStatus === 'Driver Assigned' || newStatus === 'Dispatched';
     const pdfBuffer = attachInvoice ? generateBookingInvoicePdfBuffer(booking, settings) : null;
     const attachments = pdfBuffer
       ? [{ filename: pdfBuffer.filename, content: pdfBuffer.content }]

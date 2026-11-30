@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -49,6 +49,7 @@ import {
   PlaceValue,
 } from './components/MapsComponents';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
+import { FloatingCallButton } from './components/FloatingCallButton';
 import { PassengerCountInput } from './components/PassengerCountInput';
 import { PackagesPage } from './components/PackagesPage';
 import { SocialMediaSymbols } from './components/SocialMediaSymbols';
@@ -145,6 +146,26 @@ function extractInitialQueryHexToken(paramName: string): string | null {
   } catch {
     return null;
   }
+}
+
+function getOrCreateVisitorSessionId(fallbackRef: React.MutableRefObject<string | null>): string {
+  if (fallbackRef.current) return fallbackRef.current;
+  const generated =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? `v-${crypto.randomUUID()}`
+      : `v-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  try {
+    const existing = window.sessionStorage.getItem('vjt_visitor_session');
+    if (existing && /^[a-zA-Z0-9_-]{8,80}$/.test(existing)) {
+      fallbackRef.current = existing;
+      return existing;
+    }
+    window.sessionStorage.setItem('vjt_visitor_session', generated);
+  } catch {
+    // Ignore storage access errors
+  }
+  fallbackRef.current = generated;
+  return generated;
 }
 
 export default function App() {
@@ -275,8 +296,84 @@ export default function App() {
     }
   };
 
+  const visitorIdRef = useRef<string | null>(null);
+  const lastTrackedPageRef = useRef<string | null>(null);
+  const activePageRef = useRef<ActivePage>(activePage);
+  activePageRef.current = activePage;
+
   useEffect(() => {
     void loadPublicData();
+  }, []);
+
+  useEffect(() => {
+    const visitorId = getOrCreateVisitorSessionId(visitorIdRef);
+    const isPageView = lastTrackedPageRef.current !== activePage;
+    lastTrackedPageRef.current = activePage;
+
+    const sendPing = (countView: boolean) => {
+      void fetch('/api/visitors/ping', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId,
+          page: activePageRef.current,
+          isPageView: countView,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    sendPing(isPageView);
+
+    const heartbeatId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        sendPing(false);
+      }
+    }, 20_000);
+
+    return () => {
+      window.clearInterval(heartbeatId);
+    };
+  }, [activePage]);
+
+  useEffect(() => {
+    const visitorId = getOrCreateVisitorSessionId(visitorIdRef);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void fetch('/api/visitors/ping', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            visitorId,
+            page: activePageRef.current,
+            isPageView: false,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+    };
+
+    const handleLeave = () => {
+      const payload = JSON.stringify({ visitorId });
+      if (typeof navigator.sendBeacon === 'function') {
+        navigator.sendBeacon('/api/visitors/leave', new Blob([payload], { type: 'application/json' }));
+      } else {
+        void fetch('/api/visitors/leave', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pagehide', handleLeave);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pagehide', handleLeave);
+    };
   }, []);
 
   useEffect(() => {
@@ -1653,7 +1750,10 @@ export default function App() {
           onBookNow={handleBookVehicle}
         />
 
-        <WhatsAppWidget settings={settings} />
+        <div className="fixed bottom-20 right-4 lg:bottom-5 lg:right-5 z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+          <FloatingCallButton settings={settings} />
+          <WhatsAppWidget settings={settings} />
+        </div>
         <MobileBottomNav
           activePage={activePage}
           user={user}

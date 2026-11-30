@@ -51,6 +51,15 @@ export interface AdminActionTokenRecord {
   createdAt: string;
 }
 
+export interface StoredVisitorStats {
+  totalVisits: number;
+  totalPageViews: number;
+  peakLiveTodayDate: string;
+  peakLiveToday: number;
+  daily: Record<string, { visits: number; pageViews: number }>;
+  updatedAt: string;
+}
+
 export interface DatabaseSchema {
   vehicles: Vehicle[];
   drivers: Driver[];
@@ -67,6 +76,7 @@ export interface DatabaseSchema {
   settings: WebsiteSettings;
   adminCredentials: AdminCredentialRecord[];
   adminActionTokens: AdminActionTokenRecord[];
+  visitorStats?: StoredVisitorStats;
 }
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -1547,6 +1557,14 @@ function createDefaultDb(): DatabaseSchema {
     settings: structuredClone(SEED_SETTINGS),
     adminCredentials: [],
     adminActionTokens: [],
+    visitorStats: {
+      totalVisits: 0,
+      totalPageViews: 0,
+      peakLiveTodayDate: new Date().toISOString().slice(0, 10),
+      peakLiveToday: 0,
+      daily: {},
+      updatedAt: new Date().toISOString(),
+    },
   };
 }
 
@@ -1696,7 +1714,7 @@ class HybridDatabase {
     fs.renameSync(tmp, DB_FILE);
   }
 
-  async getAll<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings'>>(
+  async getAll<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings' | 'visitorStats'>>(
     collection: K
   ): Promise<DatabaseSchema[K]> {
     await this.init();
@@ -1708,7 +1726,7 @@ class HybridDatabase {
     return structuredClone(list ?? ([] as unknown as DatabaseSchema[K]));
   }
 
-  async insertOne<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings'>>(
+  async insertOne<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings' | 'visitorStats'>>(
     collection: K,
     doc: DatabaseSchema[K][number]
   ): Promise<void> {
@@ -1721,7 +1739,7 @@ class HybridDatabase {
     this.flushLocal();
   }
 
-  async updateOneById<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings'>>(
+  async updateOneById<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings' | 'visitorStats'>>(
     collection: K,
     id: string,
     patch: Partial<DatabaseSchema[K][number]>
@@ -1744,7 +1762,7 @@ class HybridDatabase {
     return structuredClone(arr[idx]) as unknown as DatabaseSchema[K][number];
   }
 
-  async deleteOneById<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings'>>(
+  async deleteOneById<K extends keyof Omit<DatabaseSchema, 'pricing' | 'settings' | 'visitorStats'>>(
     collection: K,
     id: string
   ): Promise<boolean> {
@@ -1863,6 +1881,120 @@ class HybridDatabase {
     this.localCache!.settings = updated;
     this.flushLocal();
     return structuredClone(updated);
+  }
+
+  async getVisitorStats(): Promise<StoredVisitorStats> {
+    await this.init();
+    const emptyStats: StoredVisitorStats = {
+      totalVisits: 0,
+      totalPageViews: 0,
+      peakLiveTodayDate: new Date().toISOString().slice(0, 10),
+      peakLiveToday: 0,
+      daily: {},
+      updatedAt: new Date().toISOString(),
+    };
+    if (this.mongoDb) {
+      const doc = await this.mongoDb
+        .collection('settings')
+        .findOne({ id: 'visitor_stats' }, { projection: { _id: 0, id: 0 } });
+      if (doc) {
+        return { ...emptyStats, ...(doc as unknown as Partial<StoredVisitorStats>) };
+      }
+      return emptyStats;
+    }
+    if (!this.localCache!.visitorStats) {
+      this.localCache!.visitorStats = emptyStats;
+      this.flushLocal();
+    }
+    return structuredClone(this.localCache!.visitorStats);
+  }
+
+  async recordVisitorMetrics(opts: {
+    dateKey: string;
+    incrementVisit: boolean;
+    incrementPageView: boolean;
+    liveCount: number;
+  }): Promise<StoredVisitorStats> {
+    await this.init();
+    const nowIso = new Date().toISOString();
+    const visitInc = opts.incrementVisit ? 1 : 0;
+    const viewInc = opts.incrementPageView ? 1 : 0;
+
+    if (this.mongoDb) {
+      const existing = await this.getVisitorStats();
+      const nextPeakToday =
+        existing.peakLiveTodayDate === opts.dateKey
+          ? Math.max(existing.peakLiveToday || 0, opts.liveCount)
+          : opts.liveCount;
+
+      const prunedDaily = { ...(existing.daily || {}) };
+      const sortedDates = Object.keys(prunedDaily).sort();
+      while (sortedDates.length > 30) {
+        const oldest = sortedDates.shift();
+        if (oldest) delete prunedDaily[oldest];
+      }
+      const prevDay = prunedDaily[opts.dateKey] || { visits: 0, pageViews: 0 };
+      prunedDaily[opts.dateKey] = {
+        visits: prevDay.visits + visitInc,
+        pageViews: prevDay.pageViews + viewInc,
+      };
+
+      const incFields: Record<string, number> = {};
+      if (visitInc > 0) incFields.totalVisits = visitInc;
+      if (viewInc > 0) incFields.totalPageViews = viewInc;
+
+      const setFields: Record<string, unknown> = {
+        id: 'visitor_stats',
+        peakLiveTodayDate: opts.dateKey,
+        peakLiveToday: nextPeakToday,
+        [`daily.${opts.dateKey}`]: prunedDaily[opts.dateKey],
+        updatedAt: nowIso,
+      };
+
+      const updateDoc: Record<string, unknown> = { $set: setFields };
+      if (Object.keys(incFields).length > 0) {
+        updateDoc.$inc = incFields;
+      }
+
+      await this.mongoDb
+        .collection('settings')
+        .updateOne({ id: 'visitor_stats' }, updateDoc, { upsert: true });
+
+      return this.getVisitorStats();
+    }
+
+    const stats = this.localCache!.visitorStats || {
+      totalVisits: 0,
+      totalPageViews: 0,
+      peakLiveTodayDate: opts.dateKey,
+      peakLiveToday: 0,
+      daily: {},
+      updatedAt: nowIso,
+    };
+
+    stats.totalVisits = (stats.totalVisits || 0) + visitInc;
+    stats.totalPageViews = (stats.totalPageViews || 0) + viewInc;
+    stats.peakLiveToday =
+      stats.peakLiveTodayDate === opts.dateKey
+        ? Math.max(stats.peakLiveToday || 0, opts.liveCount)
+        : opts.liveCount;
+    stats.peakLiveTodayDate = opts.dateKey;
+
+    const prevDay = stats.daily[opts.dateKey] || { visits: 0, pageViews: 0 };
+    stats.daily[opts.dateKey] = {
+      visits: prevDay.visits + visitInc,
+      pageViews: prevDay.pageViews + viewInc,
+    };
+
+    const sortedDates = Object.keys(stats.daily).sort();
+    while (sortedDates.length > 30) {
+      const oldest = sortedDates.shift();
+      if (oldest) delete stats.daily[oldest];
+    }
+    stats.updatedAt = nowIso;
+    this.localCache!.visitorStats = stats;
+    this.flushLocal();
+    return structuredClone(stats);
   }
 
   isMongoConnected(): boolean {

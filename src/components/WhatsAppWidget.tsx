@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, Send, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { WebsiteSettings } from '../types';
 
@@ -46,9 +46,9 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
   };
 
   return (
-    <div className="fixed bottom-20 right-4 lg:bottom-4 z-40">
+    <div className="relative pointer-events-auto">
       {open && (
-        <div className="mb-3 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden">
+        <div className="absolute bottom-14 right-0 z-50 mb-1 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden">
           <div className="bg-[#102A43] text-white px-4 py-3.5 flex items-center justify-between">
             <div>
               <p className="text-sm font-bold">WhatsApp Travel Desk</p>
@@ -135,10 +135,16 @@ export const WhatsAppWidget: React.FC<{ settings?: WebsiteSettings | null }> = (
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Open WhatsApp travel enquiry"
-        className="h-12 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center gap-2 text-sm font-semibold cursor-pointer transition-transform hover:scale-105"
+        title="WhatsApp"
+        className="h-12 w-12 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-lg ring-2 ring-white/90 flex items-center justify-center shrink-0 cursor-pointer transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
       >
-        <MessageCircle className="w-5 h-5" />
-        <span className="hidden sm:inline">WhatsApp Enquiry</span>
+        <svg
+          viewBox="0 0 24 24"
+          className="w-6 h-6 fill-current shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.75 14.01c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.21.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.13.08.73-.16 1.41Z" />
+        </svg>
       </button>
     </div>
   );

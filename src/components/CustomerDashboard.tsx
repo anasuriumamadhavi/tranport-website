@@ -5,6 +5,7 @@ import {
   Download,
   FileText,
   HelpCircle,
+  Navigation,
   Search,
   Star,
   User,
@@ -13,6 +14,7 @@ import {
 import { Booking, PaymentRecord, Review, UserProfile, WebsiteSettings } from '../types';
 import { apiFetch, formatINR } from '../lib/api';
 import { downloadBookingInvoicePdf } from '../lib/invoicePdf';
+import { TrackMyBooking } from './TrackMyBooking';
 
 interface CustomerDashboardProps {
   user: UserProfile | null;
@@ -26,6 +28,7 @@ interface CustomerDashboardProps {
 
 type CustomerTab =
   | 'upcoming'
+  | 'track'
   | 'history'
   | 'cancellations'
   | 'payments'
@@ -55,6 +58,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
   const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [trackBookingCode, setTrackBookingCode] = useState<string>('');
 
   // Guest booking lookup
   const [lookupCode, setLookupCode] = useState('');
@@ -292,9 +296,12 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
   if (!user && bookings.length === 0) {
     return (
-      <section className="py-14 bg-[#F5F7FA] min-h-[80vh]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
+      <section className="py-10 sm:py-14 bg-[#F5F7FA] min-h-[80vh]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+          <TrackMyBooking token={token} settings={settings} />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between">
             <div>
               <h1 className="text-xl font-bold text-[#102A43]">Customer Trip Dashboard</h1>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -361,6 +368,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
               Find Booking & Invoice
             </button>
           </form>
+          </div>
         </div>
       </section>
     );
@@ -368,6 +376,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
   const tabs: Array<{ id: CustomerTab; label: string; icon: React.ReactNode }> = [
     { id: 'upcoming', label: `Upcoming Trips (${upcomingBookings.length})`, icon: <Calendar className="w-4 h-4" /> },
+    { id: 'track', label: 'Track My Booking', icon: <Navigation className="w-4 h-4" /> },
     { id: 'history', label: `Booking History (${historyBookings.length})`, icon: <FileText className="w-4 h-4" /> },
     { id: 'cancellations', label: 'Cancellations', icon: <X className="w-4 h-4" /> },
     { id: 'payments', label: 'Payment History', icon: <CreditCard className="w-4 h-4" /> },
@@ -422,6 +431,17 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
                   {formatINR(b.totalFare)} / <span className="text-emerald-700">{formatINR(b.paidAmount)}</span>
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setTrackBookingCode(b.bookingCode);
+                  setActiveTab('track');
+                }}
+                className="px-3 py-2 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-[#2563EB] rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Navigation className="w-3.5 h-3.5" />
+                Track Live
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedBooking(b)}
@@ -501,6 +521,14 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
 
         <div className="bg-white border border-slate-200 rounded-xl p-6">
           {activeTab === 'upcoming' && renderBookingRows(upcomingBookings)}
+          {activeTab === 'track' && (
+            <TrackMyBooking
+              token={token}
+              userBookings={bookings}
+              initialBookingCode={trackBookingCode || upcomingBookings[0]?.bookingCode || bookings[0]?.bookingCode}
+              settings={settings}
+            />
+          )}
           {activeTab === 'history' && renderBookingRows(historyBookings)}
           {activeTab === 'cancellations' && renderBookingRows(cancellationBookings)}
 

@@ -35,6 +35,8 @@ import {
 import {
   Booking,
   BookingStatus,
+  BookingTrackingSnapshot,
+  BookingTrackingStage,
   Driver,
   Enquiry,
   EnquiryStatus,
@@ -42,6 +44,7 @@ import {
   FleetGroup,
   GalleryCategory,
   GalleryItem,
+  LiveVisitorSnapshot,
   PackageType,
   PaymentRecord,
   PricingConfig,
@@ -52,6 +55,7 @@ import {
   TripType,
   Vehicle,
   VehicleCategory,
+  VisitorActivePageBreakdown,
   WebsiteSettings,
 } from './src/types';
 
@@ -80,9 +84,185 @@ async function runEmailSafely<T>(promise: Promise<T>, timeoutMs = 5000): Promise
 const inFlightActionDecisions = new Set<string>();
 const inFlightFeedbackSubmissions = new Set<string>();
 
+const VISITOR_TTL_MS = 45_000;
+const VISITOR_PAGE_LABELS: Record<string, string> = {
+  home: 'Home Page',
+  fleet: 'Fleet Directory',
+  packages: 'Tour Packages',
+  services: 'Services',
+  destinations: 'Destinations',
+  gallery: 'Gallery',
+  booking: 'Booking Wizard',
+  customer: 'Customer Trips',
+  admin: 'Admin Console',
+  login: 'Sign In',
+  feedback: 'Trip Feedback',
+  'admin-action': 'Dispatch Action',
+  'enquiry-reply': 'Enquiry Reply',
+};
+
+const activeVisitors = new Map<string, { page: string; lastSeen: number; dateKey: string }>();
+const seenVisitorDates = new Map<string, string>();
+const adminVisitorStreams = new Set<Response>();
+
+function sanitizeVisitorPage(raw: unknown): string {
+  const key = asString(raw, 40).toLowerCase();
+  return VISITOR_PAGE_LABELS[key] || 'Home Page';
+}
+
+function pruneExpiredVisitors(now = Date.now()): boolean {
+  let removed = false;
+  for (const [vid, info] of activeVisitors.entries()) {
+    if (now - info.lastSeen > VISITOR_TTL_MS) {
+      activeVisitors.delete(vid);
+      removed = true;
+    }
+  }
+  const today = new Date(now).toISOString().slice(0, 10);
+  if (seenVisitorDates.size > 5000) {
+    for (const [vid, dateStr] of seenVisitorDates.entries()) {
+      if (dateStr !== today) {
+        seenVisitorDates.delete(vid);
+      }
+    }
+  }
+  return removed;
+}
+
+async function buildLiveVisitorSnapshot(): Promise<LiveVisitorSnapshot> {
+  pruneExpiredVisitors();
+  const today = new Date().toISOString().slice(0, 10);
+  const stats = await db.getVisitorStats();
+  const pageCounts = new Map<string, number>();
+
+  for (const entry of activeVisitors.values()) {
+    pageCounts.set(entry.page, (pageCounts.get(entry.page) || 0) + 1);
+  }
+
+  const activePages: VisitorActivePageBreakdown[] = Array.from(pageCounts.entries())
+    .map(([page, count]) => ({ page, count }))
+    .sort((a, b) => b.count - a.count || a.page.localeCompare(b.page));
+
+  const todayBucket = stats.daily?.[today] || { visits: 0, pageViews: 0 };
+  const activeCount = activeVisitors.size;
+  const peakLiveToday =
+    stats.peakLiveTodayDate === today
+      ? Math.max(stats.peakLiveToday || 0, activeCount)
+      : activeCount;
+
+  return {
+    activeVisitors: activeCount,
+    todayVisitors: todayBucket.visits,
+    todayPageViews: todayBucket.pageViews,
+    totalVisits: stats.totalVisits || 0,
+    totalPageViews: stats.totalPageViews || 0,
+    peakLiveToday,
+    activePages,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+async function broadcastVisitorSnapshot(): Promise<void> {
+  if (adminVisitorStreams.size === 0) return;
+  try {
+    const snapshot = await buildLiveVisitorSnapshot();
+    const payload = `event: visitors\ndata: ${JSON.stringify(snapshot)}\n\n`;
+    for (const clientRes of adminVisitorStreams) {
+      try {
+        clientRes.write(payload);
+      } catch {
+        adminVisitorStreams.delete(clientRes);
+      }
+    }
+  } catch {
+    // Ignore transient broadcast error
+  }
+}
+
 function sanitizeBookingForClient(booking: Booking): Booking {
   const { feedbackTokenHash: _h, feedbackTokenExpiresAt: _e, ...safe } = booking;
   return safe;
+}
+
+const bookingTrackStreams = new Map<string, Set<{ res: Response; isOwner: boolean }>>();
+
+function mapBookingStatusToStage(
+  status: BookingStatus
+): {
+  stage: BookingTrackingStage | 'Pending' | 'Cancelled' | 'Rejected' | 'Cancellation Requested';
+  stageIndex: number;
+} {
+  switch (status) {
+    case 'Confirmed':
+      return { stage: 'Confirmed', stageIndex: 1 };
+    case 'Driver Assigned':
+    case 'Dispatched':
+      return { stage: 'Dispatched', stageIndex: 2 };
+    case 'In Progress':
+    case 'In-Transit':
+      return { stage: 'In-Transit', stageIndex: 3 };
+    case 'Completed':
+      return { stage: 'Completed', stageIndex: 4 };
+    case 'Cancellation Requested':
+      return { stage: 'Cancellation Requested', stageIndex: 0 };
+    case 'Cancelled':
+      return { stage: 'Cancelled', stageIndex: -1 };
+    case 'Rejected':
+      return { stage: 'Rejected', stageIndex: -1 };
+    case 'Pending':
+    default:
+      return { stage: 'Pending', stageIndex: 0 };
+  }
+}
+
+function mapBookingToTrackingSnapshot(
+  booking: Booking,
+  isOwnerView: boolean
+): BookingTrackingSnapshot {
+  const { stage, stageIndex } = mapBookingStatusToStage(booking.bookingStatus);
+  return {
+    bookingCode: booking.bookingCode,
+    bookingStatus: booking.bookingStatus,
+    stage,
+    stageIndex,
+    vehicleName: booking.vehicleName,
+    vehicleCategory: booking.vehicleCategory,
+    tripType: booking.tripType,
+    journeyDate: booking.journeyDate,
+    journeyTime: booking.journeyTime,
+    estimatedDistanceKm: booking.estimatedDistanceKm,
+    estimatedDurationText: booking.estimatedDurationText,
+    driverAssigned: Boolean(booking.driverName),
+    ...(isOwnerView
+      ? {
+          driverName: booking.driverName,
+          driverPhone: booking.driverPhone,
+          pickupLocation: booking.pickupLocation,
+          dropLocation: booking.dropLocation,
+        }
+      : {}),
+    isOwnerView,
+    updatedAt: booking.updatedAt || booking.createdAt,
+  };
+}
+
+function broadcastBookingTrackingUpdate(booking: Booking | null | undefined): void {
+  if (!booking) return;
+  const codeKey = booking.bookingCode.toUpperCase();
+  const subscribers = bookingTrackStreams.get(codeKey);
+  if (!subscribers || subscribers.size === 0) return;
+
+  for (const sub of subscribers) {
+    try {
+      const snapshot = mapBookingToTrackingSnapshot(booking, sub.isOwner);
+      sub.res.write(`event: tracking\ndata: ${JSON.stringify(snapshot)}\n\n`);
+    } catch {
+      subscribers.delete(sub);
+    }
+  }
+  if (subscribers.size === 0) {
+    bookingTrackStreams.delete(codeKey);
+  }
 }
 
 function resolveRequestBaseUrl(req: Request): string {
@@ -267,6 +447,80 @@ async function startServer() {
       'DEMO_MAP_ID';
     res.json({ mapsApiKey, mapsMapId });
   });
+
+  // Live Visitor Presence Heartbeat & Page View Tracking
+  setInterval(() => {
+    if (pruneExpiredVisitors()) {
+      void broadcastVisitorSnapshot();
+    }
+  }, 10_000).unref();
+
+  app.post('/api/visitors/ping', async (req: Request, res: Response) => {
+    const rl = checkRateLimit(`visitor-ping:${req.ip}`, 180);
+    if (!rl.allowed) {
+      res.status(429).json({ ok: false });
+      return;
+    }
+
+    const visitorId = asString(req.body?.visitorId, 80);
+    if (!/^[a-zA-Z0-9_-]{8,80}$/.test(visitorId)) {
+      res.status(400).json({ error: 'Invalid visitor session token' });
+      return;
+    }
+
+    const page = sanitizeVisitorPage(req.body?.page);
+    const isPageView = Boolean(req.body?.isPageView);
+    const now = Date.now();
+    const dateKey = new Date(now).toISOString().slice(0, 10);
+
+    pruneExpiredVisitors(now);
+    const wasActive = activeVisitors.has(visitorId);
+    const prevPage = activeVisitors.get(visitorId)?.page;
+    activeVisitors.set(visitorId, { page, lastSeen: now, dateKey });
+
+    const isNewToday = seenVisitorDates.get(visitorId) !== dateKey;
+    if (isNewToday) {
+      seenVisitorDates.set(visitorId, dateKey);
+    }
+
+    if (isNewToday || isPageView) {
+      await db.recordVisitorMetrics({
+        dateKey,
+        incrementVisit: isNewToday,
+        incrementPageView: isPageView || isNewToday,
+        liveCount: activeVisitors.size,
+      });
+    }
+
+    if (!wasActive || prevPage !== page || isNewToday || isPageView) {
+      void broadcastVisitorSnapshot();
+    }
+
+    res.json({ ok: true });
+  });
+
+  app.post(
+    '/api/visitors/leave',
+    express.text({ type: 'text/plain', limit: '4kb' }),
+    (req: Request, res: Response) => {
+      let visitorId = '';
+      if (typeof req.body === 'string') {
+        try {
+          const parsed = JSON.parse(req.body) as { visitorId?: unknown };
+          visitorId = asString(parsed?.visitorId, 80);
+        } catch {
+          visitorId = '';
+        }
+      } else {
+        visitorId = asString(req.body?.visitorId, 80);
+      }
+
+      if (/^[a-zA-Z0-9_-]{8,80}$/.test(visitorId) && activeVisitors.delete(visitorId)) {
+        void broadcastVisitorSnapshot();
+      }
+      res.status(204).end();
+    }
+  );
 
   // ── Public Fleet & Pricing Routes ───────────────────────────────────────────
 
@@ -1592,6 +1846,108 @@ async function startServer() {
     res.json({ booking: sanitizeBookingForClient(booking) });
   });
 
+  app.get('/api/bookings/track', async (req: Request, res: Response) => {
+    const rl = checkRateLimit(`booking-track:${req.ip}`, 60);
+    if (!rl.allowed) {
+      res.status(429).json({ error: `Too many tracking lookups. Try again in ${rl.retryAfterSeconds}s.` });
+      return;
+    }
+
+    const rawId = asString(req.query.bookingId || req.query.bookingCode, 60).trim();
+    if (!/^[a-zA-Z0-9_-]{3,60}$/.test(rawId)) {
+      res.status(400).json({ error: 'Enter a valid Booking ID (e.g. VF-2026-1042).' });
+      return;
+    }
+
+    const normalized = rawId.toUpperCase();
+    const bookings = await db.getAll('bookings');
+    const booking = bookings.find(
+      (b) => b.bookingCode.toUpperCase() === normalized || b.id.toUpperCase() === normalized
+    );
+    if (!booking) {
+      res.status(404).json({ error: `No booking found matching ID "${rawId}".` });
+      return;
+    }
+
+    const token = extractBearerToken(req);
+    const authUser = token ? verifyToken(token) : null;
+    const isOwner = Boolean(
+      authUser &&
+        (authUser.role === 'admin' ||
+          booking.customerId === authUser.userId ||
+          booking.customerEmail.toLowerCase() === authUser.email.toLowerCase())
+    );
+
+    res.json({ tracking: mapBookingToTrackingSnapshot(booking, isOwner) });
+  });
+
+  app.get('/api/bookings/track/stream', async (req: Request, res: Response) => {
+    const rl = checkRateLimit(`booking-track-stream:${req.ip}`, 40);
+    if (!rl.allowed) {
+      res.status(429).json({ error: `Too many tracking streams. Try again in ${rl.retryAfterSeconds}s.` });
+      return;
+    }
+
+    const rawId = asString(req.query.bookingId || req.query.bookingCode, 60).trim();
+    if (!/^[a-zA-Z0-9_-]{3,60}$/.test(rawId)) {
+      res.status(400).json({ error: 'Enter a valid Booking ID (e.g. VF-2026-1042).' });
+      return;
+    }
+
+    const normalized = rawId.toUpperCase();
+    const bookings = await db.getAll('bookings');
+    const booking = bookings.find(
+      (b) => b.bookingCode.toUpperCase() === normalized || b.id.toUpperCase() === normalized
+    );
+    if (!booking) {
+      res.status(404).json({ error: `No booking found matching ID "${rawId}".` });
+      return;
+    }
+
+    const token = extractBearerToken(req);
+    const authUser = token ? verifyToken(token) : null;
+    const isOwner = Boolean(
+      authUser &&
+        (authUser.role === 'admin' ||
+          booking.customerId === authUser.userId ||
+          booking.customerEmail.toLowerCase() === authUser.email.toLowerCase())
+    );
+
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const codeKey = booking.bookingCode.toUpperCase();
+    let subscribers = bookingTrackStreams.get(codeKey);
+    if (!subscribers) {
+      subscribers = new Set();
+      bookingTrackStreams.set(codeKey, subscribers);
+    }
+    const clientEntry = { res, isOwner };
+    subscribers.add(clientEntry);
+
+    const initial = mapBookingToTrackingSnapshot(booking, isOwner);
+    res.write(`event: tracking\ndata: ${JSON.stringify(initial)}\n\n`);
+
+    const keepAliveId = setInterval(() => {
+      try {
+        res.write(': keepalive\n\n');
+      } catch {
+        clearInterval(keepAliveId);
+        subscribers?.delete(clientEntry);
+      }
+    }, 20_000);
+
+    req.on('close', () => {
+      clearInterval(keepAliveId);
+      subscribers?.delete(clientEntry);
+      if (subscribers && subscribers.size === 0) {
+        bookingTrackStreams.delete(codeKey);
+      }
+    });
+  });
+
   app.post('/api/bookings/:id/feedback', async (req: Request, res: Response) => {
     const rl = checkRateLimit(`feedback-dash:${req.ip}`, 15);
     if (!rl.allowed) {
@@ -1715,6 +2071,7 @@ async function startServer() {
       cancellationReason: reason,
       updatedAt: new Date().toISOString(),
     });
+    broadcastBookingTrackingUpdate(updated);
     res.json({ booking: updated });
   });
 
@@ -1910,6 +2267,7 @@ async function startServer() {
       updatedAt: new Date().toISOString(),
     });
 
+    broadcastBookingTrackingUpdate(updatedBooking);
     await runEmailSafely(dispatchNewBookingEmails(booking.id, resolveRequestBaseUrl(req)));
 
     res.json({
@@ -1922,12 +2280,13 @@ async function startServer() {
   // ── Admin Dashboard Protected Routes ───────────────────────────────────────
 
   app.get('/api/admin/overview', requireAdmin, async (_req: Request, res: Response) => {
-    const [vehicles, drivers, bookings, payments, enquiries] = await Promise.all([
+    const [vehicles, drivers, bookings, payments, enquiries, visitorSnapshot] = await Promise.all([
       db.getAll('vehicles'),
       db.getAll('drivers'),
       db.getAll('bookings'),
       db.getAll('payments'),
       db.getAll('enquiries'),
+      buildLiveVisitorSnapshot(),
     ]);
 
     const today = new Date().toISOString().slice(0, 10);
@@ -1974,7 +2333,44 @@ async function startServer() {
         upcomingTrips,
         totalRevenue,
         pendingEnquiries,
+        liveVisitors: visitorSnapshot.activeVisitors,
+        todayVisitors: visitorSnapshot.todayVisitors,
+        totalVisits: visitorSnapshot.totalVisits,
       },
+      visitorSnapshot,
+    });
+  });
+
+  app.get('/api/admin/visitors', requireAdmin, async (_req: Request, res: Response) => {
+    const snapshot = await buildLiveVisitorSnapshot();
+    res.json({ snapshot });
+  });
+
+  app.get('/api/admin/visitors/stream', requireAdmin, async (req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') {
+      res.flushHeaders();
+    }
+
+    adminVisitorStreams.add(res);
+    const initial = await buildLiveVisitorSnapshot();
+    res.write(`event: visitors\ndata: ${JSON.stringify(initial)}\n\n`);
+
+    const keepAliveTimer = setInterval(() => {
+      try {
+        res.write(': keepalive\n\n');
+      } catch {
+        clearInterval(keepAliveTimer);
+        adminVisitorStreams.delete(res);
+      }
+    }, 20_000);
+
+    req.on('close', () => {
+      clearInterval(keepAliveTimer);
+      adminVisitorStreams.delete(res);
     });
   });
 
@@ -2238,7 +2634,11 @@ async function startServer() {
 
     if (req.body.bookingStatus) {
       const nextStatus = asString(req.body.bookingStatus, 40) as BookingStatus;
-      if (['Confirmed', 'Driver Assigned', 'In Progress'].includes(nextStatus)) {
+      if (
+        ['Confirmed', 'Driver Assigned', 'Dispatched', 'In Progress', 'In-Transit'].includes(
+          nextStatus
+        )
+      ) {
         const conflict = hasVehicleBookingConflict(
           bookings,
           patch.vehicleId || existing.vehicleId,
@@ -2264,6 +2664,7 @@ async function startServer() {
     }
 
     const updated = await db.updateOneById('bookings', id, patch);
+    broadcastBookingTrackingUpdate(updated);
     if (
       updated &&
       req.body.bookingStatus &&
@@ -2278,9 +2679,9 @@ async function startServer() {
         });
       }
       if (
-        (['Confirmed', 'Driver Assigned', 'Rejected', 'Cancelled'] as BookingStatus[]).includes(
-          updated.bookingStatus
-        )
+        (
+          ['Confirmed', 'Driver Assigned', 'Dispatched', 'In-Transit', 'Rejected', 'Cancelled'] as BookingStatus[]
+        ).includes(updated.bookingStatus)
       ) {
         await runEmailSafely(
           dispatchBookingStatusEmail(updated.id, updated.bookingStatus, {
@@ -3254,6 +3655,7 @@ async function startServer() {
         bookingStatus: nextStatus,
         updatedAt: new Date().toISOString(),
       });
+      broadcastBookingTrackingUpdate(updatedBooking);
 
       await db.consumeAdminActionTokensForTarget('booking', booking.id, {
         usedByEmail: req.user?.email,
